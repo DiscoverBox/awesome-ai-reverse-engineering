@@ -291,6 +291,7 @@ Awesome AI Reverse Engineering 收集 AI 辅助逆向工具，覆盖 JavaScript 
 | [Awesome REA (AIshihzong)](https://github.com/AIshihzong/awesome-reverse-engineer-anything) | AI 逆向与重建案例列表；逐条按出处标注是否真的用了 REA，附按被替代软件查找的索引和 REA 对照实验汇总；标签依据引用来源，未复现 |
 | [REA workflows](https://github.com/morluto/rea/blob/main/.agents/skills/reverse-engineer-anything/references/evidence-workflows.md) | REA 随附的证据整理、版本比较与重建工作流参考 |
 | [DX-Ball 重建案例](https://github.com/N0zoM1z0/dx-ball) | 固定编译器与原程序差分验证记录；仍依赖原始资源及部分 CRT 对象，并有待验证行为 |
+| [Reversed with AI](https://reversedwithai.com/) | AI 逆向项目案例目录；每条记录目标、模型和工具并链接原始来源，结果以项目自述为准，未独立复现 |
 
 ## 工具评估维度
 
