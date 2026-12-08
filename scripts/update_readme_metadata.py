@@ -35,6 +35,7 @@ class TableLocale:
     base_headers: tuple[str, ...]
     metadata_headers: tuple[str, ...]
     legacy_metadata_headers: tuple[str, ...]
+    compact_headers: tuple[str, ...]
     active: str
     inactive: str
     no_description: str
@@ -48,6 +49,7 @@ ZH_LOCALE = TableLocale(
     base_headers=("项目", "形态", "核心定位", "适用场景"),
     metadata_headers=("GitHub 简介", "最近更新", "最新 Release", "Stars"),
     legacy_metadata_headers=("GitHub 简介", "最近更新", "最新 Release"),
+    compact_headers=("项目", "用途", "更新", "Stars"),
     active="是",
     inactive="否",
     no_description="暂无简介",
@@ -60,6 +62,7 @@ EN_LOCALE = TableLocale(
     base_headers=("Project", "Type", "Core Focus", "Best For"),
     metadata_headers=("GitHub Description", "Recently Updated", "Latest Release", "Stars"),
     legacy_metadata_headers=("GitHub Description", "Recently Updated", "Latest Release"),
+    compact_headers=("Project", "Best For", "Updates", "Stars"),
     active="Yes",
     inactive="No",
     no_description="No description",
@@ -279,15 +282,11 @@ def is_separator_row(cells: list[str], expected_count: int) -> bool:
 
 @dataclass(frozen=True)
 class ManagedTableHeader:
-    """A recognized managed-table header and its input column count.
-
-    source_column_count is the count of the *input* header row (4 for a base
-    header being extended, 7 for the legacy metadata schema, or 8 for the
-    current schema). The separator that follows must match this count.
-    """
+    """A recognized project-table header and the width of its input separator."""
 
     locale: TableLocale
     source_column_count: int
+    compact: bool = False
 
 
 def parse_managed_table_header(
@@ -295,25 +294,52 @@ def parse_managed_table_header(
 ) -> ManagedTableHeader | None:
     """Recognize a managed project-table header.
 
-    Returns a header for an exact base, legacy, or current schema match, None
-    for a non-managed table, and raises ValueError when the base columns match
-    but the trailing columns are not managed metadata columns (a schema
-    conflict that must not be silently rewritten).
+    Recognizes the compact layout and previous wide layouts. A table with
+    recognizable leading columns but unexpected metadata columns is invalid.
     """
+    headers = tuple(cells)
     for locale in TABLE_LOCALES:
+        if headers == locale.compact_headers:
+            return ManagedTableHeader(locale, len(headers), compact=True)
+        if headers[:3] == locale.compact_headers[:3]:
+            raise ValueError("Unexpected columns in managed project table header")
         base = locale.base_headers
-        if len(cells) < len(base) or tuple(cells[: len(base)]) != base:
+        if headers[: len(base)] != base:
             continue
         full = (*base, *locale.metadata_headers)
         legacy_full = (*base, *locale.legacy_metadata_headers)
-        if tuple(cells) == base:
-            return ManagedTableHeader(locale, len(base))
-        if tuple(cells) == full:
-            return ManagedTableHeader(locale, len(full))
-        if tuple(cells) == legacy_full:
-            return ManagedTableHeader(locale, len(legacy_full))
+        if headers in (base, full, legacy_full):
+            return ManagedTableHeader(locale, len(headers))
         raise ValueError("Unexpected columns in managed project table header")
     return None
+
+
+def format_stars(count: int) -> str:
+    display_count = f"{count:,}"
+    badge = (
+        f"https://img.shields.io/badge/%E2%98%85-{quote(display_count)}-f3c969"
+        "?labelColor=30363d"
+    )
+    return f"![{display_count} stars]({badge})"
+
+
+def release_cell(
+    metadata: RepositoryMetadata,
+    locale: TableLocale,
+    previous_release: str | None,
+    *,
+    include_date: bool = True,
+) -> str:
+    if metadata.release_fetch_failed:
+        # Keep the previous release verbatim. The workflow summary reports the failure.
+        return previous_release or locale.no_release
+    if metadata.release_tag and metadata.release_url and metadata.release_published_at:
+        tag = sanitize_cell(metadata.release_tag)
+        link = f"[{tag}]({metadata.release_url})"
+        if include_date:
+            return f"{link} · {iso_date(metadata.release_published_at).isoformat()}"
+        return link
+    return locale.no_release
 
 
 def metadata_cells(
@@ -327,21 +353,10 @@ def metadata_cells(
     recently_updated = age <= ACTIVE_DAYS
     activity = f"{locale.active if recently_updated else locale.inactive} · {committed_on.isoformat()}"
 
-    if metadata.release_fetch_failed:
-        # Transient release failure: keep the README's previous release value
-        # verbatim (no prefix) so the cell stays idempotent across runs; the
-        # failure is surfaced in stderr + step summary by main() instead.
-        release = previous_release if previous_release else locale.no_release
-    elif metadata.release_tag and metadata.release_url and metadata.release_published_at:
-        tag = sanitize_cell(metadata.release_tag)
-        release_on = iso_date(metadata.release_published_at).isoformat()
-        release = f"[{tag}]({metadata.release_url}) · {release_on}"
-    else:
-        release = locale.no_release
-
+    release = release_cell(metadata, locale, previous_release)
     description = metadata.description or locale.no_description
     stars = (
-        str(metadata.stargazers_count)
+        format_stars(metadata.stargazers_count)
         if metadata.stargazers_count is not None
         else locale.fetch_failed
     )
@@ -361,11 +376,45 @@ def deprecated_cells(
     status = locale.unavailable if inaccessible else locale.deprecated
     marker = f"🔒 {status}" if inaccessible else f"🗄️ {status}"
     stars = (
-        str(metadata.stargazers_count)
+        format_stars(metadata.stargazers_count)
         if metadata.stargazers_count is not None
         else "—"
     )
     return marker, status, locale.no_release, stars
+
+
+def mark_fetch_failure(value: str) -> str:
+    return value if value.startswith("⚠️") else f"⚠️ {value}"
+
+
+def compact_metadata_cells(
+    metadata: RepositoryMetadata | None,
+    locale: TableLocale,
+    previous: list[str],
+) -> tuple[str, str]:
+    previous_update, previous_stars = previous or ("", "")
+    if metadata is None:
+        return (
+            mark_fetch_failure(previous_update or locale.fetch_failed),
+            previous_stars or locale.fetch_failed,
+        )
+    if metadata.status in (RepositoryStatus.ARCHIVED, RepositoryStatus.REMOVED):
+        marker, _, _, stars = deprecated_cells(metadata, locale)
+        return marker, stars
+
+    committed_on = iso_date(metadata.default_branch_committed_at).isoformat()
+    activity = f"<sub>{committed_on}</sub>"
+    line_break = re.search(r"<br\s*/?>", previous_update, re.IGNORECASE)
+    previous_release = previous_update[line_break.end():] if line_break else None
+    release = release_cell(metadata, locale, previous_release, include_date=False)
+    if release != locale.no_release:
+        activity = f"{activity}<br>{release}"
+    stars = (
+        format_stars(metadata.stargazers_count)
+        if metadata.stargazers_count is not None
+        else locale.fetch_failed
+    )
+    return activity, stars
 
 
 def replace_repository_url(cell: str, old: tuple[str, str], new_full_name: str) -> str:
@@ -385,6 +434,7 @@ def update_readme(
     lines = content.splitlines(keepends=True)
     output: list[str] = []
     current_header: ManagedTableHeader | None = None
+    output_headers: tuple[str, ...] = ()
     expect_separator = False
     table_count = 0
     repository_count = 0
@@ -397,9 +447,12 @@ def update_readme(
         header = parse_managed_table_header(cells) if cells else None
         if header:
             locale = header.locale
-            output.append(
-                render_markdown_row((*locale.base_headers, *locale.metadata_headers)) + newline
+            output_headers = (
+                locale.compact_headers
+                if header.compact
+                else (*locale.base_headers, *locale.metadata_headers)
             )
+            output.append(render_markdown_row(output_headers) + newline)
             current_header = header
             expect_separator = True
             table_count += 1
@@ -408,11 +461,9 @@ def update_readme(
         if current_header and expect_separator:
             if not is_separator_row(cells, current_header.source_column_count):
                 raise ValueError("Project table header is not followed by a valid separator row")
-            locale = current_header.locale
+            text_alignment = ":---" if current_header.compact else "---"
             output.append(
-                render_markdown_row(
-                    ["---"] * (len(locale.base_headers) + len(locale.metadata_headers))
-                )
+                render_markdown_row([text_alignment] * (len(output_headers) - 1) + [":---:"])
                 + newline
             )
             expect_separator = False
@@ -423,10 +474,8 @@ def update_readme(
                 current_header = None
             else:
                 locale = current_header.locale
-                base_count = len(locale.base_headers)
-                metadata_count = len(locale.metadata_headers)
-                source_metadata_count = current_header.source_column_count - base_count
-                repository = parse_github_repository(line)
+                base_count = 2 if current_header.compact else len(locale.base_headers)
+                repository = parse_github_repository(cells[0] if current_header.compact else line)
                 if repository:
                     if len(cells) not in (
                         base_count,
@@ -446,37 +495,37 @@ def update_readme(
                             for c in base_cells
                         ]
 
-                    if metadata and metadata.status in (
+                    previous = cells[base_count:]
+                    if current_header.compact:
+                        managed_cells = compact_metadata_cells(metadata, locale, previous)
+                    elif metadata and metadata.status in (
                         RepositoryStatus.ARCHIVED,
                         RepositoryStatus.REMOVED,
                     ):
                         managed_cells = deprecated_cells(metadata, locale)
                     elif metadata:
-                        previous_release = (
-                            cells[base_count + 2]
-                            if len(cells) > base_count and source_metadata_count >= 3
-                            else None
-                        )
+                        previous_release = previous[2] if previous else None
                         managed_cells = metadata_cells(
                             metadata, today, locale, previous_release
                         )
-                    elif len(cells) > base_count:
+                    elif previous:
                         # Transient fetch failure (rate limit / network / 5xx):
                         # keep the last good values but flag with a warning prefix
                         # so it does not read as fresh data. Skip the prefix if the
                         # previous run already added one, otherwise repeated runs
                         # accumulate "⚠️ ⚠️ ..." prefixes.
-                        previous = list(cells[base_count:])
-                        if not previous[0].lstrip().startswith("⚠️"):
-                            previous[0] = "⚠️ " + previous[0]
+                        previous[0] = mark_fetch_failure(previous[0])
                         if len(previous) == len(locale.legacy_metadata_headers):
                             previous.append(locale.fetch_failed)
                         managed_cells = tuple(previous)
                     else:
                         managed_cells = (
                             "⚠️ " + locale.fetch_failed,
-                            *((locale.fetch_failed,) * (metadata_count - 1)),
+                            *((locale.fetch_failed,) * (len(locale.metadata_headers) - 1)),
                         )
+                    stars = managed_cells[-1]
+                    if stars.isascii() and stars.isdecimal():
+                        managed_cells = (*managed_cells[:-1], format_stars(int(stars)))
                     output.append(
                         render_markdown_row([*base_cells, *managed_cells]) + newline
                     )
@@ -494,18 +543,18 @@ def update_readme(
 
 def repositories_in_managed_tables(content: str) -> list[tuple[str, str]]:
     repositories: list[tuple[str, str]] = []
-    in_managed_table = False
+    current_header: ManagedTableHeader | None = None
 
     for line in content.splitlines():
         cells = parse_markdown_row(line)
-        if cells and parse_managed_table_header(cells):
-            in_managed_table = True
+        header = parse_managed_table_header(cells) if cells else None
+        if header:
+            current_header = header
             continue
-        if in_managed_table and not cells:
-            in_managed_table = False
-            continue
-        if in_managed_table:
-            repository = parse_github_repository(line)
+        if not cells:
+            current_header = None
+        elif current_header:
+            repository = parse_github_repository(cells[0] if current_header.compact else line)
             if repository and repository not in repositories:
                 repositories.append(repository)
 
@@ -564,7 +613,7 @@ def write_step_summary(
     if release_failed_repos:
         sections.append("#### Release fetch failures")
         for owner, repo in release_failed_repos:
-            sections.append(f"- `{owner}/{repo}` — previous release retained")
+            sections.append(f"- `{owner}/{repo}` — previous release kept if present")
         sections.append("")
     if moved_repos:
         sections.append("#### Moved repositories")

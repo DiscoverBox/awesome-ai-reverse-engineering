@@ -19,8 +19,6 @@ The list includes MCP servers, skills, plugins for IDA Pro, Ghidra, Binary Ninja
 
 > **Scope of use:** For owned systems, explicitly authorized security testing, digital forensics, education and training, and defensive security research only.
 
-> The GitHub Description column is synchronized verbatim from each upstream repository and may not be in English.
-
 ## Tool Types
 
 | Type | Purpose |
@@ -54,6 +52,8 @@ The list includes MCP servers, skills, plugins for IDA Pro, Ghidra, Binary Ninja
 
 ## Quick Selection
 
+### Web and Browsers
+
 | Need | Recommended Project |
 | --- | --- |
 | Locate common web signatures, parameters, and cookies | [JS Reverse MCP](https://github.com/zhizhuodemao/js-reverse-mcp) |
@@ -62,6 +62,12 @@ The list includes MCP servers, skills, plugins for IDA Pro, Ghidra, Binary Ninja
 | Turn website traffic into reusable API clients | [reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer) |
 | Collect evidence and prepare for local reproduction | [JS Reverse MCP](https://github.com/zhizhuodemao/js-reverse-mcp) (source/network exports) |
 | Use an anti-detection browser environment | [Camoufox MCP Server](https://github.com/whit3rabbit/camoufox-mcp) |
+| Trace JS, JSVMP, and WASM at the engine level | [Firefox-Reverse](https://github.com/WhiteNightShadow/firefox-reverse) |
+
+### IDA and Ghidra
+
+| Need | Recommended Project |
+| --- | --- |
 | Use AI with IDA 9.4+ in GUI or headless mode | [Hex-Rays IDA MCP](https://github.com/HexRaysSA/ida-mcp) |
 | Read and write IDA databases through live SQL | [IDASQL](https://github.com/allthingsida/idasql) (CLI / HTTP / MCP; IDA 9.2–9.5) |
 | Use third-party IDA MCP through idalib | [IDA Pro MCP](https://github.com/mrexodia/ida-pro-mcp) (use `idalib-mcp`; prefer the official server for new setups) |
@@ -70,6 +76,11 @@ The list includes MCP servers, skills, plugins for IDA Pro, Ghidra, Binary Ninja
 | Analyze several IDA instances in parallel | [ida-multi-mcp](https://github.com/MeroZemory/ida-multi-mcp) |
 | Use multiple AI models directly inside IDA | [Gepetto](https://github.com/JusticeRage/Gepetto) (requires IDA/Hex-Rays; supports local models) |
 | Use AI with Ghidra in GUI or headless mode | [Ghidra MCP Server](https://github.com/bethington/ghidra-mcp) |
+
+### Binaries and Native Programs
+
+| Need | Recommended Project |
+| --- | --- |
 | Connect radare2 to AI agents | [Radare2 MCP Server](https://github.com/radareorg/radare2-mcp) |
 | Integrate AI with Binary Ninja 6.0 | [Binary Ninja built-in MCP](https://binary.ninja/2026/09/03/binary-ninja-6.0-krypton.html) |
 | Investigate WinDbg dumps, user-mode targets, and kernel debugging | [Official WinDbg MCP](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/set-up-windbg-mcp) |
@@ -81,6 +92,11 @@ The list includes MCP servers, skills, plugins for IDA Pro, Ghidra, Binary Ninja
 | Automate binary analysis across multiple tools | [revula](https://github.com/president-xd/revula) |
 | Run local agentic reversing with evidence management | [REA](https://github.com/morluto/rea) |
 | Combine malware, forensics, and binary analysis | [Reversecore MCP](https://github.com/sjkim1127/Reversecore_MCP) |
+
+### Mobile
+
+| Need | Recommended Project |
+| --- | --- |
 | Extract Android APIs and analyze call chains | [Android Reverse Engineering Skill](https://github.com/SimoneAvogadro/android-reverse-engineering-skill) |
 | Analyze APK/DEX files without a GUI | [jadx-headless-mcp](https://github.com/1013503897/jadx-headless-mcp) |
 | Perform interactive AI analysis in JADX | [JADX-AI-MCP](https://github.com/zinja-coder/jadx-ai-mcp) |
@@ -88,9 +104,13 @@ The list includes MCP servers, skills, plugins for IDA Pro, Ghidra, Binary Ninja
 | Reverse Android native SO (.so) libraries | [SOMCP](https://github.com/bilieebiliee1-design/SOMCP) |
 | Run full-stack multi-device Android analysis | [FIRERPA](https://github.com/firerpa/lamda) |
 | Perform dynamic Android instrumentation with Frida | [frida-analykit](https://github.com/ZSA233/frida-analykit) (v2.1.4; `frida>=16.5.9,<18`; validate the target device) |
+
+### Traffic and Protocols
+
+| Need | Recommended Project |
+| --- | --- |
 | Inspect, modify, and replay mitmproxy traffic | [mitmproxy-mcp](https://github.com/snapspecter/mitmproxy-mcp) |
 | Use an all-in-one protocol analysis workstation | [Anything Analyzer](https://github.com/Mouseww/anything-analyzer) |
-| Trace JS, JSVMP, and WASM at the engine level | [Firefox-Reverse](https://github.com/WhiteNightShadow/firefox-reverse) |
 
 ## Vendor Interfaces
 
@@ -106,25 +126,25 @@ The list includes MCP servers, skills, plugins for IDA Pro, Ghidra, Binary Ninja
 
 ### General-Purpose MCP Servers
 
-| Project | Type | Core Focus | Best For | GitHub Description | Recently Updated | Latest Release | Stars |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [jshookmcp](https://github.com/vmoranv/jshookmcp) | MCP | Comprehensive AI-assisted JavaScript security analysis | Browser automation, CDP, network monitoring, JS hooking, WASM, source maps, and AST transformations | A search-first, profile-aware reverse-engineering workspace for AI agents — 735 tools across 36 domains in one MCP server. | Yes · 2026-12-01 | [release-0.4.6](https://github.com/vmoranv/jshookmcp/releases/tag/release-0.4.6) · 2026-11-16 | 2144 |
-| [JS Reverse MCP](https://github.com/zhizhuodemao/js-reverse-mcp) | MCP | JavaScript debugging in real browser runtimes | Request parameters, dynamic cookies, WebSockets, call chains, and key function tracing | AI Agent-first JS 逆向 MCP Server：有头 Chrome 调试、断点、网络/WebSocket 分析、Patchright 反检测，可选 CloakBrowser。 | No · 2026-09-03 | [v4.0.5](https://github.com/zhizhuodemao/js-reverse-mcp/releases/tag/v4.0.5) · 2026-09-03 | 3119 |
-| [JSReverser-MCP](https://github.com/NoOne-hub/JSReverser-MCP) | MCP / Workflow | Standardized Web reverse engineering workflow | Page inspection, runtime sampling, local reproduction, environment emulation, and evidence preservation | JSReverser-MCP 是一个面向 JavaScript 逆向分析的 MCP 工具，专门用于帮助开发者在真实浏览器环境中高效定位前端核心逻辑。它 将脚本检索、断点调试、函数 Hook、网络请求追踪、调用链分析、混淆还原和风险评估整合为统一能力，可直接接入 Claude、 Codex、Cursor 等支持 MCP 的客户端。你可以连接已开启的 Chrome，在登录态页面下持续采样请求参数与返回数据，快速定位签名、 加密、鉴权和关键业务流程。工具同时支持自动化页面操作与结构化报告导出，适合用于接口分析、安全研究、前端调试与工程排障等 场景 | No · 2026-05-31 | [v2.0.4](https://github.com/NoOne-hub/JSReverser-MCP/releases/tag/v2.0.4) · 2026-05-31 | 1069 |
+| Project | Best For | Updates | Stars |
+| :--- | :--- | :--- | :---: |
+| **[jshookmcp](https://github.com/vmoranv/jshookmcp)**<br><sub>MCP</sub> | Analyze web JavaScript, WASM, and network traffic with CDP and AST tools | <sub>2026-12-01</sub><br>[release-0.4.6](https://github.com/vmoranv/jshookmcp/releases/tag/release-0.4.6) | ![2,144 stars](https://img.shields.io/badge/%E2%98%85-2%2C144-f3c969?labelColor=30363d) |
+| **[JS Reverse MCP](https://github.com/zhizhuodemao/js-reverse-mcp)**<br><sub>MCP</sub> | Trace request parameters, cookies, and call chains in a live browser | <sub>2026-09-03</sub><br>[v4.0.5](https://github.com/zhizhuodemao/js-reverse-mcp/releases/tag/v4.0.5) | ![3,119 stars](https://img.shields.io/badge/%E2%98%85-3%2C119-f3c969?labelColor=30363d) |
+| **[JSReverser-MCP](https://github.com/NoOne-hub/JSReverser-MCP)**<br><sub>MCP / Workflow</sub> | Capture browser runtime evidence and reproduce findings locally | <sub>2026-05-31</sub><br>[v2.0.4](https://github.com/NoOne-hub/JSReverser-MCP/releases/tag/v2.0.4) | ![1,069 stars](https://img.shields.io/badge/%E2%98%85-1%2C069-f3c969?labelColor=30363d) |
 
 ### JavaScript Reverse Engineering Skills
 
-| Project | Type | Core Focus | Best For | GitHub Description | Recently Updated | Latest Release | Stars |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [hello_js_reverse_skill](https://github.com/WhiteNightShadow/hello_js_reverse_skill) | Skill | End-to-end JavaScript reversing with anti-detection browsers | Network capture, source tracing, hooking, algorithm recovery, and local reproduction | 🔧 AI-powered JS逆向工程 Skill —— 覆盖加密还原、混淆分析、动态Cookie、WASM逆向、协议对抗等全链路场景，通过 Node.js 实现算法还原与模拟请求。适配 Claude Code / Claude.ai / 其他AI编码工具 | Yes · 2026-12-07 | [v3.19.0](https://github.com/WhiteNightShadow/hello_js_reverse_skill/releases/tag/v3.19.0) · 2026-12-07 | 1456 |
-| [js-reverse-automation--skill](https://github.com/Fausto-404/js-reverse-automation--skill) | Skill | Exposing JavaScript reversing results as services | JSRPC, Flask, autoDecoder, request encryption, and response decryption | 结合chrome-devtools-mcp的能力并加上Skill的规范，实现JSRPC+Flask+autoDecoder方案的前端JS逆向自动化分析，提升JS逆向的效率 | Yes · 2026-10-10 | [v2.2](https://github.com/Fausto-404/js-reverse-automation--skill/releases/tag/v2.2) · 2026-09-18 | 619 |
-| [xbsReverseSkill](https://github.com/lwjjike/xbsReverseSkill) | Skill Suite | Modular Web reverse engineering capabilities | AST analysis, standalone algorithms, protocol analysis, and browser environment emulation | Ai逆向的skill目录 | No · 2026-07-21 | [v1.0.0](https://github.com/lwjjike/xbsReverseSkill/releases/tag/v1.0.0) · 2026-03-28 | 393 |
+| Project | Best For | Updates | Stars |
+| :--- | :--- | :--- | :---: |
+| **[hello_js_reverse_skill](https://github.com/WhiteNightShadow/hello_js_reverse_skill)**<br><sub>Skill</sub> | Go from traffic capture and source tracing to recovering JavaScript algorithms | <sub>2026-12-07</sub><br>[v3.19.0](https://github.com/WhiteNightShadow/hello_js_reverse_skill/releases/tag/v3.19.0) | ![1,456 stars](https://img.shields.io/badge/%E2%98%85-1%2C456-f3c969?labelColor=30363d) |
+| **[js-reverse-automation--skill](https://github.com/Fausto-404/js-reverse-automation--skill)**<br><sub>Skill</sub> | Expose browser encryption and decryption functions as callable APIs | <sub>2026-10-10</sub><br>[v2.2](https://github.com/Fausto-404/js-reverse-automation--skill/releases/tag/v2.2) | ![619 stars](https://img.shields.io/badge/%E2%98%85-619-f3c969?labelColor=30363d) |
+| **[xbsReverseSkill](https://github.com/lwjjike/xbsReverseSkill)**<br><sub>Skill Suite</sub> | Combine AST analysis, protocol inspection, and browser environment emulation | <sub>2026-07-21</sub><br>[v1.0.0](https://github.com/lwjjike/xbsReverseSkill/releases/tag/v1.0.0) | ![393 stars](https://img.shields.io/badge/%E2%98%85-393-f3c969?labelColor=30363d) |
 
 ### Custom Browsers and Engine-Level Analysis
 
-| Project | Type | Core Focus | Best For | GitHub Description | Recently Updated | Latest Release | Stars |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [Firefox-Reverse](https://github.com/WhiteNightShadow/firefox-reverse) | Custom Browser / Agent | Engine-level tracing for JS, JSVMP, and WASM | Advanced obfuscation, dynamic code, and low-level execution tracing | 🦊 内置 AI 逆向 Agent 的 Firefox — 通用 JS/JSVMP/WASM/签名逆向工作站，SpiderMonkey 引擎层非侵入 trace，把加密参数从黑盒还原成不依赖浏览器的纯算法 | Yes · 2026-11-24 | [v0.27.2](https://github.com/WhiteNightShadow/firefox-reverse/releases/tag/v0.27.2) · 2026-11-09 | 1037 |
+| Project | Best For | Updates | Stars |
+| :--- | :--- | :--- | :---: |
+| **[Firefox-Reverse](https://github.com/WhiteNightShadow/firefox-reverse)**<br><sub>Custom Browser / Agent</sub> | Trace JS, JSVMP, and WASM execution inside the Firefox engine | <sub>2026-11-24</sub><br>[v0.27.2](https://github.com/WhiteNightShadow/firefox-reverse/releases/tag/v0.27.2) | ![1,037 stars](https://img.shields.io/badge/%E2%98%85-1%2C037-f3c969?labelColor=30363d) |
 
 ## IDA Pro Ecosystem
 
@@ -132,15 +152,15 @@ The list includes MCP servers, skills, plugins for IDA Pro, Ghidra, Binary Ninja
 
 > [IDA Pro MCP upstream](https://github.com/mrexodia/ida-pro-mcp#installation-gui) recommends the official Hex-Rays server and plans to deprecate its legacy GUI MCP plugin; users staying with the project are directed to `idalib-mcp`. The official server requires IDA 9.4+, idalib, and Python 3.11+. Check compatibility with older IDA versions against the specific release and installation method. [ida-mcp-rs](https://github.com/blacktop/ida-mcp-rs#install) versions track IDA versions: v9.5.x requires the released IDA 9.5 runtime, rather than an older version or the 9.5 beta.
 
-| Project | Type | Core Focus | Best For | GitHub Description | Recently Updated | Latest Release | Stars |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [Hex-Rays IDA MCP](https://github.com/HexRaysSA/ida-mcp) | IDA Plugin / MCP | Vendor Code Mode and database coordination | IDAPython analysis, shared GUI/headless databases, multiple databases, and agent collaboration | Official Hex-Rays IDA MCP Server. | Yes · 2026-12-04 | [v20261204.0.1](https://github.com/HexRaysSA/ida-mcp/releases/tag/v20261204.0.1) · 2026-12-04 | 1746 |
-| [IDA Pro MCP](https://github.com/mrexodia/ida-pro-mcp) | MCP / idalib | Direct AI access to and control of IDA Pro | Use `idalib-mcp` for decompilation, cross-references, and symbol organization; the legacy GUI plugin is no longer recommended | AI-powered reverse engineering assistant that bridges IDA Pro with language models through MCP. | Yes · 2026-12-02 | [1.4.0](https://github.com/mrexodia/ida-pro-mcp/releases/tag/1.4.0) · 2025-10-06 | 13711 |
-| [IDASQL](https://github.com/allthingsida/idasql) | IDA Plugin / CLI / HTTP / MCP | Reading and writing IDA databases through live SQL virtual tables | GUI and headless analysis, function and cross-reference queries, type recovery, renaming, and comments | Vibe Reverse Engineer with IDA Pro: An interface for IDA in SQL via live virtual tables. Don't let appearances deceive you! :) | Yes · 2026-11-12 | [v0.0.20](https://github.com/allthingsida/idasql/releases/tag/v0.0.20) · 2026-11-12 | 486 |
-| [IDA-NO-MCP](https://github.com/P4nda0s/IDA-NO-MCP) | IDA Plugin / Export Tool | Exporting IDA data for analysis by AI coding tools | Large-scale code indexing and analysis with low interaction overhead | Say goodbye to the complex, verbose, and laggy interaction mode of IDA Pro MCP | No · 2026-07-26 | None | 2089 |
-| [Gepetto](https://github.com/JusticeRage/Gepetto) | IDA AI Plugin | Multi-model function analysis inside IDA | Function explanations, renaming, and local or cloud model assistance | IDA plugin which queries language models to speed up reverse-engineering | No · 2026-08-15 | [v1.5.1](https://github.com/JusticeRage/Gepetto/releases/tag/v1.5.1) · 2025-11-19 | 3497 |
-| [ida-mcp-rs](https://github.com/blacktop/ida-mcp-rs) | MCP | Headless IDA service implemented in Rust | Server deployments and automated pipelines | Headless IDA Pro MCP Server | Yes · 2026-12-03 | [v9.5.2](https://github.com/blacktop/ida-mcp-rs/releases/tag/v9.5.2) · 2026-12-03 | 920 |
-| [ida-multi-mcp](https://github.com/MeroZemory/ida-multi-mcp) | IDA Plugin / MCP | Managing multiple IDA instances through one endpoint | Parallel multi-binary analysis, cross-sample function similarity, and malware component correlation | Multi-instance IDA Pro MCP server — analyze multiple binaries simultaneously through a single MCP endpoint. | Yes · 2026-09-19 | None | 477 |
+| Project | Best For | Updates | Stars |
+| :--- | :--- | :--- | :---: |
+| **[Hex-Rays IDA MCP](https://github.com/HexRaysSA/ida-mcp)**<br><sub>IDA Plugin / MCP</sub> | Use the official Hex-Rays MCP to coordinate GUI and headless IDA analysis | <sub>2026-12-04</sub><br>[v20261204.0.1](https://github.com/HexRaysSA/ida-mcp/releases/tag/v20261204.0.1) | ![1,746 stars](https://img.shields.io/badge/%E2%98%85-1%2C746-f3c969?labelColor=30363d) |
+| **[IDA Pro MCP](https://github.com/mrexodia/ida-pro-mcp)**<br><sub>MCP / idalib</sub> | Decompile, query cross-references, and organize symbols through `idalib-mcp` | <sub>2026-12-02</sub><br>[1.4.0](https://github.com/mrexodia/ida-pro-mcp/releases/tag/1.4.0) | ![13,711 stars](https://img.shields.io/badge/%E2%98%85-13%2C711-f3c969?labelColor=30363d) |
+| **[IDASQL](https://github.com/allthingsida/idasql)**<br><sub>IDA Plugin / CLI / HTTP / MCP</sub> | Query functions, types, and cross-references, and edit a live IDA database with SQL | <sub>2026-11-12</sub><br>[v0.0.20](https://github.com/allthingsida/idasql/releases/tag/v0.0.20) | ![486 stars](https://img.shields.io/badge/%E2%98%85-486-f3c969?labelColor=30363d) |
+| **[IDA-NO-MCP](https://github.com/P4nda0s/IDA-NO-MCP)**<br><sub>IDA Plugin / Export Tool</sub> | Export IDA analysis in bulk for indexing by AI coding tools | <sub>2026-07-26</sub> | ![2,089 stars](https://img.shields.io/badge/%E2%98%85-2%2C089-f3c969?labelColor=30363d) |
+| **[Gepetto](https://github.com/JusticeRage/Gepetto)**<br><sub>IDA AI Plugin</sub> | Use local or cloud models inside IDA to explain functions and suggest names | <sub>2026-08-15</sub><br>[v1.5.1](https://github.com/JusticeRage/Gepetto/releases/tag/v1.5.1) | ![3,497 stars](https://img.shields.io/badge/%E2%98%85-3%2C497-f3c969?labelColor=30363d) |
+| **[ida-mcp-rs](https://github.com/blacktop/ida-mcp-rs)**<br><sub>MCP</sub> | Run headless IDA analysis on servers and in automated pipelines | <sub>2026-12-03</sub><br>[v9.5.2](https://github.com/blacktop/ida-mcp-rs/releases/tag/v9.5.2) | ![920 stars](https://img.shields.io/badge/%E2%98%85-920-f3c969?labelColor=30363d) |
+| **[ida-multi-mcp](https://github.com/MeroZemory/ida-multi-mcp)**<br><sub>IDA Plugin / MCP</sub> | Analyze multiple binaries in parallel and compare functions through one endpoint | <sub>2026-09-19</sub> | ![477 stars](https://img.shields.io/badge/%E2%98%85-477-f3c969?labelColor=30363d) |
 
 > IDASQL requires IDA Pro 9.2–9.5 and a matching build; headless mode uses idalib, and pseudocode features require the Hex-Rays decompiler. Its SQL virtual tables operate directly on the current IDA database, with changes reflected immediately in IDA.
 
@@ -148,15 +168,15 @@ The list includes MCP servers, skills, plugins for IDA Pro, Ghidra, Binary Ninja
 
 > MCP servers, native extensions, in-app AI plugins, headless automation interfaces, and agents that use Ghidra as their analysis backend.
 
-| Project | Type | Core Focus | Best For | GitHub Description | Recently Updated | Latest Release | Stars |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [Ghidra MCP Server](https://github.com/bethington/ghidra-mcp) | Ghidra Plugin / MCP | Comprehensive Ghidra MCP service | GUI and headless analysis, batch operations, P-code, debugging, and team workflows | Ghidra MCP Server — 200+ MCP tools for AI-powered reverse engineering. GUI plugin + headless server, lazy tool loading, convention enforcement, batch operations, Ghidra Server integration, and Docker deployment. | Yes · 2026-11-28 | [v7.1.0](https://github.com/bethington/ghidra-mcp/releases/tag/v7.1.0) · 2026-11-24 | 6457 |
-| [auto-re-agent](https://github.com/Dryxio/reagent) | Agent / Ghidra Backend | Reconstructing and validating C/C++ functions from binaries | Decompilation evidence, candidate source generation, build tests, and parity checks | Reconstruct and validate C/C++ code from compiled programs with AI. | Yes · 2026-09-09 | [v0.4.0](https://github.com/Dryxio/reagent/releases/tag/v0.4.0) · 2026-09-09 | 2484 |
-| [reverse-engineering-assistant](https://github.com/cyberkaida/reverse-engineering-assistant) | Ghidra Plugin / MCP | MCP interface for Ghidra reverse engineering tasks | Decompilation, function and data-type analysis, renaming, and comments | MCP server for reverse engineering tasks in Ghidra 👩‍💻 | Yes · 2026-11-28 | [v7.3.2](https://github.com/cyberkaida/reverse-engineering-assistant/releases/tag/v7.3.2) · 2026-11-13 | 1001 |
-| [GhidrAssistMCP](https://github.com/symgraph/GhidrAssistMCP) | Native Ghidra Extension / MCP | An in-process MCP server for Ghidra | Live binary analysis and agent tool calls inside Ghidra | An native MCP server extension for Ghidra | Yes · 2026-11-23 | [3.1.0](https://github.com/symgraph/GhidrAssistMCP/releases/tag/3.1.0) · 2026-11-18 | 823 |
-| [GhidraGPT](https://github.com/weirdmachine64/GhidraGPT) | Ghidra AI Plugin | Direct integration of multiple LLMs into Ghidra | Conversational function explanation, symbol naming, and AI-assisted analysis | Integrate LLM models directly into Ghidra for AI-enhanced reverse engineering. | No · 2026-07-22 | [v1.4.0](https://github.com/weirdmachine64/GhidraGPT/releases/tag/v1.4.0) · 2026-07-22 | 853 |
-| [PyGhidra-MCP](https://github.com/clearbluejar/pyghidra-mcp) | CLI / MCP | Command-line MCP built on PyGhidra | Headless analysis, shared GUI state, scripted tasks, and automated pipelines | Python Command-Line Ghidra MCP | Yes · 2026-11-24 | [v0.3.0](https://github.com/clearbluejar/pyghidra-mcp/releases/tag/v0.3.0) · 2026-11-02 | 473 |
-| [OGhidra](https://github.com/llnl/OGhidra) | Ghidra Plugin / Agent | Local or cloud LLM analysis inside Ghidra | Natural-language queries, automatic renaming, knowledge graphs, malware patterns, and multi-instance analysis | OGhidra bridges Large Language Models (LLMs) via Ollama with the Ghidra reverse engineering platform, enabling AI-driven binary analysis through natural language. Interact with Ghidra using conversational queries and automate complex reverse engineering workflows. | Yes · 2026-12-02 | None | 475 |
+| Project | Best For | Updates | Stars |
+| :--- | :--- | :--- | :---: |
+| **[Ghidra MCP Server](https://github.com/bethington/ghidra-mcp)**<br><sub>Ghidra Plugin / MCP</sub> | Run batch analysis and inspect P-code or debugger data in GUI or headless mode | <sub>2026-11-28</sub><br>[v7.1.0](https://github.com/bethington/ghidra-mcp/releases/tag/v7.1.0) | ![6,457 stars](https://img.shields.io/badge/%E2%98%85-6%2C457-f3c969?labelColor=30363d) |
+| **[auto-re-agent](https://github.com/Dryxio/reagent)**<br><sub>Agent / Ghidra Backend</sub> | Reconstruct C/C++ functions from decompilation and verify them with build tests | <sub>2026-09-09</sub><br>[v0.4.0](https://github.com/Dryxio/reagent/releases/tag/v0.4.0) | ![2,484 stars](https://img.shields.io/badge/%E2%98%85-2%2C484-f3c969?labelColor=30363d) |
+| **[reverse-engineering-assistant](https://github.com/cyberkaida/reverse-engineering-assistant)**<br><sub>Ghidra Plugin / MCP</sub> | Inspect Ghidra decompilation and organize data types and comments through MCP | <sub>2026-11-28</sub><br>[v7.3.2](https://github.com/cyberkaida/reverse-engineering-assistant/releases/tag/v7.3.2) | ![1,001 stars](https://img.shields.io/badge/%E2%98%85-1%2C001-f3c969?labelColor=30363d) |
+| **[GhidrAssistMCP](https://github.com/symgraph/GhidrAssistMCP)**<br><sub>Native Ghidra Extension / MCP</sub> | Run live analysis and agent tool calls through an in-process Ghidra server | <sub>2026-11-23</sub><br>[3.1.0](https://github.com/symgraph/GhidrAssistMCP/releases/tag/3.1.0) | ![823 stars](https://img.shields.io/badge/%E2%98%85-823-f3c969?labelColor=30363d) |
+| **[GhidraGPT](https://github.com/weirdmachine64/GhidraGPT)**<br><sub>Ghidra AI Plugin</sub> | Chat with multiple model providers in Ghidra to explain functions and name symbols | <sub>2026-07-22</sub><br>[v1.4.0](https://github.com/weirdmachine64/GhidraGPT/releases/tag/v1.4.0) | ![853 stars](https://img.shields.io/badge/%E2%98%85-853-f3c969?labelColor=30363d) |
+| **[PyGhidra-MCP](https://github.com/clearbluejar/pyghidra-mcp)**<br><sub>CLI / MCP</sub> | Script headless PyGhidra analysis or share the state of a GUI session | <sub>2026-11-24</sub><br>[v0.3.0](https://github.com/clearbluejar/pyghidra-mcp/releases/tag/v0.3.0) | ![473 stars](https://img.shields.io/badge/%E2%98%85-473-f3c969?labelColor=30363d) |
+| **[OGhidra](https://github.com/llnl/OGhidra)**<br><sub>Ghidra Plugin / Agent</sub> | Query Ghidra analysis in natural language and build knowledge graphs | <sub>2026-12-02</sub> | ![475 stars](https://img.shields.io/badge/%E2%98%85-475-f3c969?labelColor=30363d) |
 
 ## Binary and Native Reverse Engineering
 
@@ -164,46 +184,46 @@ The list includes MCP servers, skills, plugins for IDA Pro, Ghidra, Binary Ninja
 
 ### radare2 Ecosystem
 
-| Project | Type | Core Focus | Best For | GitHub Description | Recently Updated | Latest Release | Stars |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [Radare2 MCP Server](https://github.com/radareorg/radare2-mcp) | radare2 Plugin / MCP | Official radare2 interface for AI agents | CLI and remote sessions, headless analysis, read-only mode, sandboxing, and automated pipelines | MCP stdio server for radare2 | Yes · 2026-11-26 | [1.9.0](https://github.com/radareorg/radare2-mcp/releases/tag/1.9.0) · 2026-10-15 | 394 |
-| [r2ai](https://github.com/radareorg/r2ai) | radare2 AI Plugin | Local and remote LLMs inside radare2 | Function explanation, automatic naming, vulnerability analysis, decompilation assistance, and ReAct workflows | LLM-based reversing for radare2 | Yes · 2026-12-02 | [1.5.4](https://github.com/radareorg/r2ai/releases/tag/1.5.4) · 2026-11-06 | 552 |
+| Project | Best For | Updates | Stars |
+| :--- | :--- | :--- | :---: |
+| **[Radare2 MCP Server](https://github.com/radareorg/radare2-mcp)**<br><sub>radare2 Plugin / MCP</sub> | Connect local or remote radare2 sessions to agents for headless or read-only analysis | <sub>2026-11-26</sub><br>[1.9.0](https://github.com/radareorg/radare2-mcp/releases/tag/1.9.0) | ![394 stars](https://img.shields.io/badge/%E2%98%85-394-f3c969?labelColor=30363d) |
+| **[r2ai](https://github.com/radareorg/r2ai)**<br><sub>radare2 AI Plugin</sub> | Explain, name, and decompile functions in radare2 with local or remote models | <sub>2026-12-02</sub><br>[1.5.4](https://github.com/radareorg/r2ai/releases/tag/1.5.4) | ![552 stars](https://img.shields.io/badge/%E2%98%85-552-f3c969?labelColor=30363d) |
 
 ### Python Reverse Engineering and Deobfuscation
 
-| Project | Type | Core Focus | Best For | GitHub Description | Recently Updated | Latest Release | Stars |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [de4py](https://github.com/Fadi002/de4py) | Python Deobfuscator / AI | Python code deobfuscation and dynamic analysis | Common obfuscators, packers, behavior monitoring, and Ollama-assisted deobfuscation | The ultimate AI-powered toolkit for python reverse engineering | Yes · 2026-12-03 | [v3.3.2-stable](https://github.com/Fadi002/de4py/releases/tag/v3.3.2-stable) · 2026-08-12 | 1020 |
+| Project | Best For | Updates | Stars |
+| :--- | :--- | :--- | :---: |
+| **[de4py](https://github.com/Fadi002/de4py)**<br><sub>Python Deobfuscator / AI</sub> | Inspect obfuscated or packed Python code with behavior monitoring and Ollama | <sub>2026-12-03</sub><br>[v3.3.2-stable](https://github.com/Fadi002/de4py/releases/tag/v3.3.2-stable) | ![1,020 stars](https://img.shields.io/badge/%E2%98%85-1%2C020-f3c969?labelColor=30363d) |
 
 ### .NET and Binary Diffing
 
-| Project | Type | Core Focus | Best For | GitHub Description | Recently Updated | Latest Release | Stars |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [DecompilerServer](https://github.com/pardeike/DecompilerServer) | MCP / Skill | .NET multi-assembly decompilation and version comparison | Assembly search, structural and method diffs, and Unity managed code (requires .NET 10) | A powerful MCP (Model Context Protocol) server for decompiling and analyzing .NET assemblies, with specialized support for Unity's Assembly-CSharp.dll files. DecompilerServer provides comprehensive decompilation, search, and code analysis capabilities through a rich set of tools and APIs. | Yes · 2026-11-22 | [v1.5.0](https://github.com/pardeike/DecompilerServer/releases/tag/v1.5.0) · 2026-11-22 | 135 |
-| [ILSpy-Mcp](https://github.com/bivex/ILSpy-Mcp) | .NET Decompiler / MCP | Managed-assembly analysis built on ILSpy | Type discovery, structural analysis, and method-level decompilation for `.dll` and `.exe` files | 🔓 UNLEASH ILSpy'S POWER. Reverse-engineer DOTNET code at GOD SPEED. AI-assisted debugging that THINKS with you. Decompile ANYTHING. 🚀 | No · 2026-08-10 | [v1.0.3](https://github.com/bivex/ILSpy-Mcp/releases/tag/v1.0.3) · 2026-08-06 | 82 |
+| Project | Best For | Updates | Stars |
+| :--- | :--- | :--- | :---: |
+| **[DecompilerServer](https://github.com/pardeike/DecompilerServer)**<br><sub>MCP / Skill</sub> | Compare structure and methods across .NET assemblies, including Unity code (requires .NET 10) | <sub>2026-11-22</sub><br>[v1.5.0](https://github.com/pardeike/DecompilerServer/releases/tag/v1.5.0) | ![135 stars](https://img.shields.io/badge/%E2%98%85-135-f3c969?labelColor=30363d) |
+| **[ILSpy-Mcp](https://github.com/bivex/ILSpy-Mcp)**<br><sub>.NET Decompiler / MCP</sub> | Find types and decompile methods in managed `.dll` and `.exe` files with ILSpy | <sub>2026-08-10</sub><br>[v1.0.3](https://github.com/bivex/ILSpy-Mcp/releases/tag/v1.0.3) | ![82 stars](https://img.shields.io/badge/%E2%98%85-82-f3c969?labelColor=30363d) |
 
 ### Dynamic Debugging and Memory Analysis
 
-| Project | Type | Core Focus | Best For | GitHub Description | Recently Updated | Latest Release | Stars |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [Cheat Engine MCP Bridge](https://github.com/miscusi-peek/cheatengine-mcp-bridge) | Cheat Engine Bridge / MCP | AI-driven process-memory analysis | Memory scans, pointer chains, structure recovery, disassembly, and signature generation | Connect your favorite AI agents directly to Cheat Engine via MCP. Automate reverse engineering, pointer scanning, and memory analysis using natural language. | No · 2026-08-14 | None | 1900 |
-| [x64dbg-mcp](https://github.com/SetsunaYukiOvO/x64dbg-mcp) | x64dbg Plugin / MCP | Remote control of x64dbg and x32dbg through MCP | Execution control, breakpoints, memory, registers, disassembly, and automated dynamic debugging | MCP server plugin for x64dbg debugger - enables AI agents and external tools to control debugging via JSON-RPC 2.0 over HTTP/SSE | Yes · 2026-10-28 | [v1.0.12](https://github.com/SetsunaYukiOvO/x64dbg-mcp/releases/tag/v1.0.12) · 2026-10-28 | 565 |
+| Project | Best For | Updates | Stars |
+| :--- | :--- | :--- | :---: |
+| **[Cheat Engine MCP Bridge](https://github.com/miscusi-peek/cheatengine-mcp-bridge)**<br><sub>Cheat Engine Bridge / MCP</sub> | Scan process memory, follow pointer chains, and recover structures in Cheat Engine | <sub>2026-08-14</sub> | ![1,900 stars](https://img.shields.io/badge/%E2%98%85-1%2C900-f3c969?labelColor=30363d) |
+| **[x64dbg-mcp](https://github.com/SetsunaYukiOvO/x64dbg-mcp)**<br><sub>x64dbg Plugin / MCP</sub> | Control breakpoints and inspect registers and memory in x64dbg or x32dbg | <sub>2026-10-28</sub><br>[v1.0.12](https://github.com/SetsunaYukiOvO/x64dbg-mcp/releases/tag/v1.0.12) | ![565 stars](https://img.shields.io/badge/%E2%98%85-565-f3c969?labelColor=30363d) |
 
 ### Other Reverse Engineering Integrations
 
-| Project | Type | Core Focus | Best For | GitHub Description | Recently Updated | Latest Release | Stars |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [Rikugan](https://github.com/buzzer-re/Rikugan) | Agent / Plugin | AI agent embedded in IDA and Binary Ninja | Continuous conversational analysis within a reverse engineering interface | A reverse-engineering agent for IDA Pro and Binary Ninja | Yes · 2026-11-27 | [v2.0.0](https://github.com/buzzer-re/Rikugan/releases/tag/v2.0.0) · 2026-11-26 | 716 |
+| Project | Best For | Updates | Stars |
+| :--- | :--- | :--- | :---: |
+| **[Rikugan](https://github.com/buzzer-re/Rikugan)**<br><sub>Agent / Plugin</sub> | Carry out multi-turn analysis inside IDA or Binary Ninja | <sub>2026-11-27</sub><br>[v2.0.0](https://github.com/buzzer-re/Rikugan/releases/tag/v2.0.0) | ![716 stars](https://img.shields.io/badge/%E2%98%85-716-f3c969?labelColor=30363d) |
 
 ## General Agents, Platforms, and Knowledge Bases
 
-| Project | Type | Core Focus | Best For | GitHub Description | Recently Updated | Latest Release | Stars |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [reverse-skill](https://github.com/zhaoxuya520/reverse-skill) | Skill / Router | Routing security tasks and toolchains | Multi-tool orchestration, CTFs, security research, and report generation | Reverse Engineering / Authorized Penetration Testing / Security Research Skill Router Pack AI-powered routing + On-demand toolchain bootstrapping + Self-evolving knowledge base Supports Claude Code, Kiro, Cursor, Cline, and other AI coding clients 逆向/渗透/安全技能路由包 - AI 自动路由 + 按需自举工具链 + 自动进化经验库 &#124; 支持 Claude Code / Kiro / Cursor / Cline 等代码 AI 客户端 | Yes · 2026-11-14 | [v1.0.1](https://github.com/zhaoxuya520/reverse-skill/releases/tag/v1.0.1) · 2026-08-08 | 45879 |
-| [HexGraph](https://github.com/branover/hexgraph) | Local Workstation / Agent / MCP | Binary and firmware vulnerability research workbench | Decompilation, fuzzing, verification, evidence graphs, and research notes | Self-hosted, agentic vulnerability research for binaries & firmware: an AI agent decompiles, fuzzes, and verifies exploits inside a sandbox, recording every finding to a typed graph. BYOK, fully local. | No · 2026-08-15 | [hexgraph-v0.9.0](https://github.com/branover/hexgraph/releases/tag/hexgraph-v0.9.0) · 2026-07-07 | 22 |
-| [revula](https://github.com/president-xd/revula) | MCP Platform | General-purpose reverse engineering automation backend | Static analysis, dynamic debugging, malware analysis, and batch processing | A fully functional and production-grade reverse engineering MCP Server | No · 2026-08-16 | None | 92 |
-| [REA](https://github.com/morluto/rea) | Agent / CLI / MCP / Skill | Local investigation platform across applications and binaries | Native, JS/Electron, .NET, application behavior, structured evidence, and version comparison | Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools | Yes · 2026-12-07 | [rea-agents-7.0.0](https://github.com/morluto/rea/releases/tag/rea-agents-7.0.0) · 2026-11-30 | 491978 |
-| [Reversecore MCP](https://github.com/sjkim1127/Reversecore_MCP) | MCP Platform | Multi-tool security and reverse engineering interface | Orchestrating and reporting across radare2, YARA, LIEF, CAPA, angr, Volatility, and related tools | A security-first MCP server that empowers AI agents to perform automated reverse engineering, malware analysis, forensics, vulnerability research, and SAST — powered by Radare2, YARA, LIEF, Capstone, and more. | Yes · 2026-11-20 | [v3.1.0](https://github.com/sjkim1127/Reversecore_MCP/releases/tag/v3.1.0) · 2026-11-11 | 227 |
+| Project | Best For | Updates | Stars |
+| :--- | :--- | :--- | :---: |
+| **[reverse-skill](https://github.com/zhaoxuya520/reverse-skill)**<br><sub>Skill / Router</sub> | Route authorized security research tasks across tools and produce reports | <sub>2026-11-14</sub><br>[v1.0.1](https://github.com/zhaoxuya520/reverse-skill/releases/tag/v1.0.1) | ![45,879 stars](https://img.shields.io/badge/%E2%98%85-45%2C879-f3c969?labelColor=30363d) |
+| **[HexGraph](https://github.com/branover/hexgraph)**<br><sub>Local Workstation / Agent / MCP</sub> | Collect decompilation results, verification evidence, and notes for binary and firmware research | <sub>2026-08-15</sub><br>[hexgraph-v0.9.0](https://github.com/branover/hexgraph/releases/tag/hexgraph-v0.9.0) | ![22 stars](https://img.shields.io/badge/%E2%98%85-22-f3c969?labelColor=30363d) |
+| **[revula](https://github.com/president-xd/revula)**<br><sub>MCP Platform</sub> | Orchestrate static analysis, dynamic debugging, and batch jobs through one MCP backend | <sub>2026-08-16</sub> | ![92 stars](https://img.shields.io/badge/%E2%98%85-92-f3c969?labelColor=30363d) |
+| **[REA](https://github.com/morluto/rea)**<br><sub>Agent / CLI / MCP / Skill</sub> | Investigate native, Electron, or .NET apps locally, record evidence, and compare releases | <sub>2026-12-07</sub><br>[rea-agents-7.0.0](https://github.com/morluto/rea/releases/tag/rea-agents-7.0.0) | ![491,978 stars](https://img.shields.io/badge/%E2%98%85-491%2C978-f3c969?labelColor=30363d) |
+| **[Reversecore MCP](https://github.com/sjkim1127/Reversecore_MCP)**<br><sub>MCP Platform</sub> | Combine radare2, YARA, Volatility, and other tools for analysis and forensics reports | <sub>2026-11-20</sub><br>[v3.1.0](https://github.com/sjkim1127/Reversecore_MCP/releases/tag/v3.1.0) | ![227 stars](https://img.shields.io/badge/%E2%98%85-227-f3c969?labelColor=30363d) |
 
 ## Android and iOS Security Analysis
 
@@ -211,78 +231,78 @@ The list includes MCP servers, skills, plugins for IDA Pro, Ghidra, Binary Ninja
 
 ### Android Static Analysis and Decompilation
 
-| Project | Type | Core Focus | Best For | GitHub Description | Recently Updated | Latest Release | Stars |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [Android Reverse Engineering Skill](https://github.com/SimoneAvogadro/android-reverse-engineering-skill) | Skill | Android static analysis and API extraction | APK, XAPK, JAR, AAR, Retrofit, OkHttp, and call-chain analysis | Claude Code skill to support Android app's reverse engineering | Yes · 2026-10-11 | [v1.1.0](https://github.com/SimoneAvogadro/android-reverse-engineering-skill/releases/tag/v1.1.0) · 2026-04-27 | 8868 |
-| [jadx-headless-mcp](https://github.com/1013503897/jadx-headless-mcp) | JVM / MCP | Headless JADX static-analysis interface | APK/DEX analysis, paginated source, cross-references, and resource search | Headless MCP server for Android APK static analysis, built directly on jadx-core. No JADX GUI required. | Yes · 2026-10-30 | [v0.8.0](https://github.com/1013503897/jadx-headless-mcp/releases/tag/v0.8.0) · 2026-10-19 | 199 |
-| [JADX-AI-MCP](https://github.com/zinja-coder/jadx-ai-mcp) | JADX Plugin / MCP | Real-time AI analysis in JADX | APK code review, vulnerability analysis, and contextual inspection | Plugin for JADX to integrate MCP server | Yes · 2026-12-01 | [v6.5.0](https://github.com/zinja-coder/jadx-ai-mcp/releases/tag/v6.5.0) · 2026-10-19 | 3093 |
-| [apktool-mcp-server](https://github.com/zinja-coder/apktool-mcp-server) | Apktool / MCP | AI access to Apktool decoding and rebuilding | Manifest, resource, and Smali analysis; APK decoding, modification, and rebuilding | A MCP Server for APK Tool (Part of Android Reverse Engineering MCP Suites) | No · 2026-07-02 | [V3.0.2](https://github.com/zinja-coder/apktool-mcp-server/releases/tag/V3.0.2) · 2026-07-02 | 719 |
-| [SOMCP](https://github.com/bilieebiliee1-design/SOMCP) | Native SO / MCP | On-device Android SO reverse engineering MCP | ELF structure analysis, Rizin disassembly, LIEF ELF patching/rewriting, patch sessions, Cloudflare Tunnel, and APK MCP bridging | SOMCP 是一个运行在 Android 手机上的本地 SO 逆向 MCP 服务器。它通过 Streamable HTTP 暴露 MCP 工具，让客户端可以在手机上完成 ELF 结构分析、Rizin 反汇编/分析、LIEF ELF 修复/重写、补丁会话、构建导出、Cloudflare Tunnel 暴露和可选 APK MCP 桥接 | Yes · 2026-11-30 | [v1.0.23](https://github.com/bilieebiliee1-design/SOMCP/releases/tag/v1.0.23) · 2026-11-01 | 229 |
+| Project | Best For | Updates | Stars |
+| :--- | :--- | :--- | :---: |
+| **[Android Reverse Engineering Skill](https://github.com/SimoneAvogadro/android-reverse-engineering-skill)**<br><sub>Skill</sub> | Find Retrofit and OkHttp endpoints and call chains in Android apps | <sub>2026-10-11</sub><br>[v1.1.0](https://github.com/SimoneAvogadro/android-reverse-engineering-skill/releases/tag/v1.1.0) | ![8,868 stars](https://img.shields.io/badge/%E2%98%85-8%2C868-f3c969?labelColor=30363d) |
+| **[jadx-headless-mcp](https://github.com/1013503897/jadx-headless-mcp)**<br><sub>JVM / MCP</sub> | Read APK/DEX source, resources, and cross-references in headless JADX | <sub>2026-10-30</sub><br>[v0.8.0](https://github.com/1013503897/jadx-headless-mcp/releases/tag/v0.8.0) | ![199 stars](https://img.shields.io/badge/%E2%98%85-199-f3c969?labelColor=30363d) |
+| **[JADX-AI-MCP](https://github.com/zinja-coder/jadx-ai-mcp)**<br><sub>JADX Plugin / MCP</sub> | Review APK code with live analysis context from the JADX interface | <sub>2026-12-01</sub><br>[v6.5.0](https://github.com/zinja-coder/jadx-ai-mcp/releases/tag/v6.5.0) | ![3,093 stars](https://img.shields.io/badge/%E2%98%85-3%2C093-f3c969?labelColor=30363d) |
+| **[apktool-mcp-server](https://github.com/zinja-coder/apktool-mcp-server)**<br><sub>Apktool / MCP</sub> | Decode and rebuild APKs with MCP access to manifests, resources, and Smali | <sub>2026-07-02</sub><br>[V3.0.2](https://github.com/zinja-coder/apktool-mcp-server/releases/tag/V3.0.2) | ![719 stars](https://img.shields.io/badge/%E2%98%85-719-f3c969?labelColor=30363d) |
+| **[SOMCP](https://github.com/bilieebiliee1-design/SOMCP)**<br><sub>Native SO / MCP</sub> | Inspect native SO files, ELF structures, and disassembly on Android devices | <sub>2026-11-30</sub><br>[v1.0.23](https://github.com/bilieebiliee1-design/SOMCP/releases/tag/v1.0.23) | ![229 stars](https://img.shields.io/badge/%E2%98%85-229-f3c969?labelColor=30363d) |
 
 ### Dynamic Instrumentation and Device Control
 
-| Project | Type | Core Focus | Best For | GitHub Description | Recently Updated | Latest Release | Stars |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [FIRERPA](https://github.com/firerpa/lamda) | Android Platform / MCP / Agent | Full-stack Android device control and dynamic analysis | Multi-device remote control, UI/OCR automation, MITM, Frida, proxy networking, and long-running tasks | Android Full-Stack Device Control Platform: WebRTC/H.264 remote desktop, UI/OCR/image-matching automation, one-click MITM, built-in Frida, proxy/VPN/frp/P2P networking, MCP/Agent, 160+ APIs, designed for multi-device clusters and engineered deployments. | Yes · 2026-12-06 | [v10.15](https://github.com/firerpa/lamda/releases/tag/v10.15) · 2026-12-06 | 8806 |
-| [frida-analykit](https://github.com/ZSA233/frida-analykit) | Frida Toolkit / MCP | Dynamic instrumentation for Android agents | Frida version management, low-level tool wrappers, hooks, and runtime analysis | Frida 工具包 - 主要面向安卓端逆向，解决frida环境版本管理和对Agent端常用底层工具方法封装，支持MCP。（目前主要由AI开发维护代码） | No · 2026-05-16 | [v2.1.4](https://github.com/ZSA233/frida-analykit/releases/tag/v2.1.4) · 2026-05-14 | 159 |
-| [iOS MCP](https://github.com/witchan/ios-mcp) | MCP | Control of jailbroken iOS devices | Applications, files, logs, HID, and accessibility operations | 让 Claude、Codex、Cursor 等 AI 助手看懂 iPhone 屏幕并直接操作手机的 iOS 自动化工具与 MCP Server，支持 UI 树获取、元素定位、截图与 OCR 识别、点击滑动、文字输入、应用管理和日志读取，适用于自动化测试与 iOS 逆向调试 | Yes · 2026-09-27 | [v1.2.8](https://github.com/witchan/ios-mcp/releases/tag/v1.2.8) · 2026-09-27 | 719 |
+| Project | Best For | Updates | Stars |
+| :--- | :--- | :--- | :---: |
+| **[FIRERPA](https://github.com/firerpa/lamda)**<br><sub>Android Platform / MCP / Agent</sub> | Manage Android devices remotely with UI automation, traffic inspection, and Frida | <sub>2026-12-06</sub><br>[v10.15](https://github.com/firerpa/lamda/releases/tag/v10.15) | ![8,806 stars](https://img.shields.io/badge/%E2%98%85-8%2C806-f3c969?labelColor=30363d) |
+| **[frida-analykit](https://github.com/ZSA233/frida-analykit)**<br><sub>Frida Toolkit / MCP</sub> | Hook and inspect Android apps at runtime with Frida version management | <sub>2026-05-16</sub><br>[v2.1.4](https://github.com/ZSA233/frida-analykit/releases/tag/v2.1.4) | ![159 stars](https://img.shields.io/badge/%E2%98%85-159-f3c969?labelColor=30363d) |
+| **[iOS MCP](https://github.com/witchan/ios-mcp)**<br><sub>MCP</sub> | Manage apps, files, logs, and input on jailbroken iOS devices | <sub>2026-09-27</sub><br>[v1.2.8](https://github.com/witchan/ios-mcp/releases/tag/v1.2.8) | ![719 stars](https://img.shields.io/badge/%E2%98%85-719-f3c969?labelColor=30363d) |
 
 ## Browser Automation and Traffic Analysis
 
 > Browser control, anti-detection environments, proxy capture, protocol analysis, and all-in-one reverse engineering workstations.
 
-| Project | Type | Core Focus | Best For | GitHub Description | Recently Updated | Latest Release | Stars |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer) | Agent / CLI | Generating typed API clients from endpoints used by websites | Browser traffic capture, endpoint discovery, HAR analysis, and Python/JS/TS client generation | Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode. | Yes · 2026-11-29 | [v0.17.0](https://github.com/kalil0321/reverse-api-engineer/releases/tag/v0.17.0) · 2026-11-29 | 5261 |
-| [Camoufox MCP Server](https://github.com/whit3rabbit/camoufox-mcp) | MCP | Anti-detection and privacy-focused browser automation | Fingerprint controls, proxies, session isolation, and realistic browser environments | No description | Yes · 2026-11-23 | [v2.7.3](https://github.com/whit3rabbit/camoufox-mcp/releases/tag/v2.7.3) · 2026-11-23 | 60 |
-| [mitmproxy-mcp](https://github.com/snapspecter/mitmproxy-mcp) | mitmproxy / MCP | AI-driven HTTP/HTTPS traffic operations | Traffic search, interception, modification, replay, authentication discovery, and API-structure extraction | MCP Server that wraps mitmproxy and exposes it as a tool to any MCP client, allows your AI agents to inspect traffic, filter traffic, intercept & modify traffic, request reply, set global headers, and start/stop mitmproxy as needed. | Yes · 2026-11-06 | [v0.8.0](https://github.com/snapspecter/mitmproxy-mcp/releases/tag/v0.8.0) · 2026-11-06 | 142 |
-| [CipherBridge](https://github.com/CuriousLearnerDev/CipherBridge) | Desktop Workstation / AI Agent | AI-assisted APP/Web encryption reversing and traffic bridging | Browser hooks, Mini Program source analysis, encryption/decryption parameter recovery, bidirectional Burp encryption/decryption bridging, and mitmdump plugin generation | 面向APP/Web 加解密逆向分析、渗透测试人员的可视化解密框架 | Yes · 2026-11-15 | [5.0](https://github.com/CuriousLearnerDev/CipherBridge/releases/tag/5.0) · 2026-08-22 | 475 |
-| [Anything Analyzer](https://github.com/Mouseww/anything-analyzer) | Desktop Workstation | All-in-one protocol and reverse engineering analysis | Integrated browser, proxy, hooking, AI, and MCP workflows | 全能协议分析工具：浏览器抓包 + MITM 代理 + 指纹伪装 + AI 分析 + MCP Server 无缝对接 AI Agent/IDE &#124; All-in-one protocol analysis toolkit — built-in browser capture, MITM proxy, JS hooks, fingerprint spoofing, AI analysis & MCP server for agent integration | Yes · 2026-12-07 | [v3.7.1](https://github.com/Mouseww/anything-analyzer/releases/tag/v3.7.1) · 2026-11-10 | 3967 |
+| Project | Best For | Updates | Stars |
+| :--- | :--- | :--- | :---: |
+| **[reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer)**<br><sub>Agent / CLI</sub> | Generate Python, JS, or TS API clients from browser traffic or HAR files | <sub>2026-11-29</sub><br>[v0.17.0](https://github.com/kalil0321/reverse-api-engineer/releases/tag/v0.17.0) | ![5,261 stars](https://img.shields.io/badge/%E2%98%85-5%2C261-f3c969?labelColor=30363d) |
+| **[Camoufox MCP Server](https://github.com/whit3rabbit/camoufox-mcp)**<br><sub>MCP</sub> | Automate a browser with isolated sessions and configurable fingerprints and proxies | <sub>2026-11-23</sub><br>[v2.7.3](https://github.com/whit3rabbit/camoufox-mcp/releases/tag/v2.7.3) | ![60 stars](https://img.shields.io/badge/%E2%98%85-60-f3c969?labelColor=30363d) |
+| **[mitmproxy-mcp](https://github.com/snapspecter/mitmproxy-mcp)**<br><sub>mitmproxy / MCP</sub> | Search, inspect, and replay HTTP(S) traffic in mitmproxy through MCP | <sub>2026-11-06</sub><br>[v0.8.0](https://github.com/snapspecter/mitmproxy-mcp/releases/tag/v0.8.0) | ![142 stars](https://img.shields.io/badge/%E2%98%85-142-f3c969?labelColor=30363d) |
+| **[CipherBridge](https://github.com/CuriousLearnerDev/CipherBridge)**<br><sub>Desktop Workstation / AI Agent</sub> | Bridge encrypted app or web traffic into Burp for analysis | <sub>2026-11-15</sub><br>[5.0](https://github.com/CuriousLearnerDev/CipherBridge/releases/tag/5.0) | ![475 stars](https://img.shields.io/badge/%E2%98%85-475-f3c969?labelColor=30363d) |
+| **[Anything Analyzer](https://github.com/Mouseww/anything-analyzer)**<br><sub>Desktop Workstation</sub> | Analyze protocols with a browser, proxy, and hooks in one desktop workstation | <sub>2026-12-07</sub><br>[v3.7.1](https://github.com/Mouseww/anything-analyzer/releases/tag/v3.7.1) | ![3,967 stars](https://img.shields.io/badge/%E2%98%85-3%2C967-f3c969?labelColor=30363d) |
 
 ## Foundational Reverse Engineering Tools (Non-AI)
 
 > These foundational tools cover decompilation, debugging, instrumentation, symbolic execution, and traffic analysis. They are not counted as formal AI projects; related AI interfaces appear in the corresponding ecosystem sections.
 
-| Project | Type | Core Focus | Best For | GitHub Description | Recently Updated | Latest Release | Stars |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [Ghidra](https://github.com/NationalSecurityAgency/ghidra) | Decompiler / Analysis Framework | Cross-platform static analysis of native binaries | Disassembly, decompilation, type recovery, scripting, and headless analysis | Ghidra is a software reverse engineering (SRE) framework | Yes · 2026-12-07 | [Ghidra_12.2_build](https://github.com/NationalSecurityAgency/ghidra/releases/tag/Ghidra_12.2_build) · 2026-10-22 | 102380 |
-| [jadx](https://github.com/skylot/jadx) | Android Decompiler | DEX-to-Java decompilation | APK/DEX code reading, cross-references, resources, and GUI/CLI analysis | Dex to Java decompiler | Yes · 2026-12-05 | [v1.5.7](https://github.com/skylot/jadx/releases/tag/v1.5.7) · 2026-11-18 | 52221 |
-| [Apktool](https://github.com/iBotPeaches/Apktool) | APK Decoding / Rebuild Tool | Android resource and Smali decoding and rebuilding | Manifest, resource, and Smali inspection and rebuilding modified APKs | A tool for reverse engineering Android apk files | Yes · 2026-12-01 | [v3.0.3](https://github.com/iBotPeaches/Apktool/releases/tag/v3.0.3) · 2026-07-20 | 27487 |
-| [Frida](https://github.com/frida/frida) | Dynamic Instrumentation Toolkit | Cross-platform runtime observation and hooking | Application behavior analysis, function tracing, and custom instrumentation scripts | Main repo for hosting release binaries | Yes · 2026-12-04 | [17.31.0](https://github.com/frida/frida/releases/tag/17.31.0) · 2026-12-05 | 23183 |
-| [ILSpy](https://github.com/icsharpcode/ILSpy) | .NET Decompiler | Managed assembly browsing and C# decompilation | Type and method search, metadata inspection, source export, and CLI analysis | .NET Decompiler with support for PDB generation, ReadyToRun, Metadata (&more) - cross-platform! | Yes · 2026-12-06 | [v11.2](https://github.com/icsharpcode/ILSpy/releases/tag/v11.2) · 2026-10-27 | 27289 |
-| [radare2](https://github.com/radareorg/radare2) | CLI / Analysis Framework | Cross-platform binary analysis in the terminal | Disassembly, decompilation, debugging, scripting, and automated analysis | UNIX-like reverse engineering framework and command-line toolset | Yes · 2026-12-07 | [6.2.6](https://github.com/radareorg/radare2/releases/tag/6.2.6) · 2026-11-05 | 25592 |
-| [x64dbg](https://github.com/x64dbg/x64dbg) | Windows Debugger | Windows user-mode dynamic debugging | Breakpoints, registers, memory, and execution tracing for x64/x86 programs | An open-source user mode debugger for Windows. Optimized for reverse engineering and malware analysis. | Yes · 2026-12-05 | [2026.05.27](https://github.com/x64dbg/x64dbg/releases/tag/2026.05.27) · 2026-05-27 | 50511 |
-| [angr](https://github.com/angr/angr) | Binary Analysis / Symbolic Execution Framework | Program-state and path-constraint analysis | Control-flow recovery, symbolic execution, path exploration, and constraint solving | A powerful and user-friendly binary analysis platform! | Yes · 2026-12-07 | None | 9470 |
-| [mitmproxy](https://github.com/mitmproxy/mitmproxy) | HTTP/HTTPS Proxy | Interactive and scriptable traffic analysis | Request and response inspection, modification, replay, and Python addons | An interactive TLS-capable intercepting HTTP proxy for penetration testers and software developers. | Yes · 2026-12-05 | [v12.3.1](https://github.com/mitmproxy/mitmproxy/releases/tag/v12.3.1) · 2026-10-25 | 47371 |
-| [Rizin](https://github.com/rizinorg/rizin) | CLI / Analysis Framework | Binary analysis framework forked from radare2 | Disassembly, analysis, debugging, and scripted tool integration | UNIX-like reverse engineering framework and command-line toolset. | Yes · 2026-12-05 | [v0.9.1](https://github.com/rizinorg/rizin/releases/tag/v0.9.1) · 2026-06-29 | 4288 |
-| [wxapkg](https://github.com/wux1an/wxapkg) | Desktop Tool | WeChat Mini Program package decryption and unpacking | `.wxapkg` scanning, decryption, unpacking, and source-tree recovery | 跨平台微信小程序反编译 GUI 工具，.wxapkg 文件扫描 + 解密 + 解包工具 | No · 2026-04-28 | [v2.0.0](https://github.com/wux1an/wxapkg/releases/tag/v2.0.0) · 2026-04-16 | 4456 |
-| [zhong-wechat-wmpf-debugger](https://github.com/netz888/zhong-wechat-wmpf-debugger) | Debugging Tool | F12 debugging for Windows WeChat Mini Programs | WMPF version detection, CDP/DevTools bridging, and legacy or modern runtime debugging | WeChatOpenDevTool 微信小程序强制开启开发者工具 | No · 2026-07-18 | [v1.3.0](https://github.com/netz888/zhong-wechat-wmpf-debugger/releases/tag/v1.3.0) · 2026-07-18 | 133 |
+| Project | Best For | Updates | Stars |
+| :--- | :--- | :--- | :---: |
+| **[Ghidra](https://github.com/NationalSecurityAgency/ghidra)**<br><sub>Decompiler / Analysis Framework</sub> | Decompile native binaries, recover types, and run headless scripts across platforms | <sub>2026-12-07</sub><br>[Ghidra_12.2_build](https://github.com/NationalSecurityAgency/ghidra/releases/tag/Ghidra_12.2_build) | ![102,380 stars](https://img.shields.io/badge/%E2%98%85-102%2C380-f3c969?labelColor=30363d) |
+| **[jadx](https://github.com/skylot/jadx)**<br><sub>Android Decompiler</sub> | Decompile APK/DEX to Java and inspect cross-references and resources | <sub>2026-12-05</sub><br>[v1.5.7](https://github.com/skylot/jadx/releases/tag/v1.5.7) | ![52,221 stars](https://img.shields.io/badge/%E2%98%85-52%2C221-f3c969?labelColor=30363d) |
+| **[Apktool](https://github.com/iBotPeaches/Apktool)**<br><sub>APK Decoding / Rebuild Tool</sub> | Decode APK resources and Smali, then rebuild after inspection or edits | <sub>2026-12-01</sub><br>[v3.0.3](https://github.com/iBotPeaches/Apktool/releases/tag/v3.0.3) | ![27,487 stars](https://img.shields.io/badge/%E2%98%85-27%2C487-f3c969?labelColor=30363d) |
+| **[Frida](https://github.com/frida/frida)**<br><sub>Dynamic Instrumentation Toolkit</sub> | Observe runtime behavior, trace functions, and run instrumentation scripts | <sub>2026-12-04</sub><br>[17.31.0](https://github.com/frida/frida/releases/tag/17.31.0) | ![23,183 stars](https://img.shields.io/badge/%E2%98%85-23%2C183-f3c969?labelColor=30363d) |
+| **[ILSpy](https://github.com/icsharpcode/ILSpy)**<br><sub>.NET Decompiler</sub> | Browse .NET types and metadata and decompile methods to C# | <sub>2026-12-06</sub><br>[v11.2](https://github.com/icsharpcode/ILSpy/releases/tag/v11.2) | ![27,289 stars](https://img.shields.io/badge/%E2%98%85-27%2C289-f3c969?labelColor=30363d) |
+| **[radare2](https://github.com/radareorg/radare2)**<br><sub>CLI / Analysis Framework</sub> | Disassemble, debug, and script binary analysis from the terminal | <sub>2026-12-07</sub><br>[6.2.6](https://github.com/radareorg/radare2/releases/tag/6.2.6) | ![25,592 stars](https://img.shields.io/badge/%E2%98%85-25%2C592-f3c969?labelColor=30363d) |
+| **[x64dbg](https://github.com/x64dbg/x64dbg)**<br><sub>Windows Debugger</sub> | Debug Windows x64/x86 programs with breakpoints, register views, and memory inspection | <sub>2026-12-05</sub><br>[2026.05.27](https://github.com/x64dbg/x64dbg/releases/tag/2026.05.27) | ![50,511 stars](https://img.shields.io/badge/%E2%98%85-50%2C511-f3c969?labelColor=30363d) |
+| **[angr](https://github.com/angr/angr)**<br><sub>Binary Analysis / Symbolic Execution Framework</sub> | Recover control flow and use symbolic execution to explore paths and solve constraints | <sub>2026-12-07</sub> | ![9,470 stars](https://img.shields.io/badge/%E2%98%85-9%2C470-f3c969?labelColor=30363d) |
+| **[mitmproxy](https://github.com/mitmproxy/mitmproxy)**<br><sub>HTTP/HTTPS Proxy</sub> | Inspect or replay HTTP(S) requests interactively and extend the proxy with Python | <sub>2026-12-05</sub><br>[v12.3.1](https://github.com/mitmproxy/mitmproxy/releases/tag/v12.3.1) | ![47,371 stars](https://img.shields.io/badge/%E2%98%85-47%2C371-f3c969?labelColor=30363d) |
+| **[Rizin](https://github.com/rizinorg/rizin)**<br><sub>CLI / Analysis Framework</sub> | Disassemble, debug, and integrate scripts in a CLI framework forked from radare2 | <sub>2026-12-05</sub><br>[v0.9.1](https://github.com/rizinorg/rizin/releases/tag/v0.9.1) | ![4,288 stars](https://img.shields.io/badge/%E2%98%85-4%2C288-f3c969?labelColor=30363d) |
+| **[wxapkg](https://github.com/wux1an/wxapkg)**<br><sub>Desktop Tool</sub> | Scan, decrypt, and unpack WeChat Mini Program `.wxapkg` files | <sub>2026-04-28</sub><br>[v2.0.0](https://github.com/wux1an/wxapkg/releases/tag/v2.0.0) | ![4,456 stars](https://img.shields.io/badge/%E2%98%85-4%2C456-f3c969?labelColor=30363d) |
+| **[zhong-wechat-wmpf-debugger](https://github.com/netz888/zhong-wechat-wmpf-debugger)**<br><sub>Debugging Tool</sub> | Use F12 debugging and DevTools with WeChat Mini Programs on Windows | <sub>2026-07-18</sub><br>[v1.3.0](https://github.com/netz888/zhong-wechat-wmpf-debugger/releases/tag/v1.3.0) | ![133 stars](https://img.shields.io/badge/%E2%98%85-133-f3c969?labelColor=30363d) |
 
 ## Watchlist
 
 > These projects closely match the scope of this list, but their maintenance continuity, maturity, use boundaries, or overlap with existing entries still merits observation. Watchlist placement does not mean they should not be tested.
 
-| Project | Type | Core Focus | Best For | GitHub Description | Recently Updated | Latest Release | Stars |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [ReArk](https://github.com/lkimuk/ReArk) | Desktop Workstation / Agent | HarmonyOS and mobile application analysis workbench | HAP/APP/ABC, APK/AAB, IPA, native files, and HDC/ADB device analysis | An intelligent reverse engineering and AI-assisted analysis tool for HarmonyOS NEXT (HAP/APP/ABC), Android (APK/AAB), iOS (IPA), and native PE/ELF/Mach-O binaries. | Yes · 2026-10-28 | [v1.2.0](https://github.com/lkimuk/ReArk/releases/tag/v1.2.0) · 2026-10-26 | 1029 |
-| [DexDec](https://github.com/asLody/dexdec) | Decompiler / MCP / Desktop Workstation | Rust Android decompilation and AI interface | APK/DEX, Java/Kotlin output, on-demand source, and shared GUI context | Fast, accurate Android decompilation for humans and AI agents. | No · 2026-08-25 | [v1.0.2](https://github.com/asLody/dexdec/releases/tag/v1.0.2) · 2026-08-21 | 141 |
-| [IDAssist](https://github.com/symgraph/IDAssist) | IDA AI Plugin / MCP Client | Agent and semantic search inside IDA | Multiple models, ReAct, semantic graphs, RAG, and external MCP tools | AI-Powered Reverse Engineering Plugin for IDA Pro | Yes · 2026-12-04 | [2.4.0](https://github.com/symgraph/IDAssist/releases/tag/2.4.0) · 2026-09-14 | 918 |
-| [Cerberus RE](https://github.com/OwenPawl/cerberus-re-skill) | Skill / CLI / MCP | Correlating static and dynamic evidence for Apple binaries | Mach-O/ObjC/Swift/XPC, Ghidra, LLDB, and Frida (runtime workflows require macOS) | cerberus-re is a local Apple-focused reverse-engineering workbench for building a repeatable three-headed static/dynamic/instrumentation loop around Ghidra, LLDB, and Frida. | No · 2026-08-30 | None | 224 |
-| [leanrea](https://github.com/aicodeking/leanrea) | Skill | Lightweight reversing methods using local CLIs directly | Initial analysis of Electron/JS, native binaries, managed assemblies, and file formats | One 8 KB skill that replaces REA (Reverse Engineer Anything): plain CLI tools, no MCP. Benchmarked: 38% faster, 35% cheaper. | Yes · 2026-10-17 | None | 5399 |
-| [Seep-Reverse-Lab](https://github.com/angusdevgo/Seep-Reverse-Lab) | Workstation / MCP / Skill | Multi-tool reversing workbench and authorization-boundary auditing | Android, native programs, CTFs, tool orchestration, and investigation records | Agent-Native multi-platform reverse engineering and CWE-602 client-side authorization audit workbench. | Yes · 2026-11-30 | [v1.15.0](https://github.com/angusdevgo/Seep-Reverse-Lab/releases/tag/v1.15.0) · 2026-11-09 | 2648 |
-| [WinDbg MCP (third-party)](https://github.com/memoryforensics1/windbg-mcp) | WinDbg / MCP | Windows kernel and user-mode debugging interface | DbgEng, KDNET, TTD, Frida, remote debugging, and virtual-machine control | C# MCP server for kernel & user-mode Windows debugging — DbgEng COM, KDNET, Frida, dbgsrv, TTD, and integrated VM control. 29 tools for LLM agents. | Yes · 2026-10-07 | None | 47 |
-| [GhidraMCP](https://github.com/LaurieWired/GhidraMCP) | Ghidra Plugin / MCP | Connecting Ghidra to AI clients | Decompilation, function analysis, and symbol organization | MCP Server for Ghidra | Yes · 2026-10-10 | [2.0](https://github.com/LaurieWired/GhidraMCP/releases/tag/2.0) · 2026-10-10 | 12196 |
-| [VortexDBG](https://github.com/carlosadrianosj/VortexDBG) | Android Emulator / MCP | Off-device combined native and DEX/Java emulation | ARM `.so`, Dalvik/Java, JNI, breakpoints, memory, registers, and call tracing | Emulate Android native libraries and DEX/Java classes together, off-device, and drive them with AI through MCP. A production-grade Kotlin engine for Android reverse engineering: native .so emulation (Unicorn2, Dynarmic), Dalvik/DEX and JNI, off-device automation. 安卓逆向工程引擎：在同一处同时模拟原生库与 DEX/Java 类，脱机运行，并通过 MCP 用 AI 驱动。Kotlin 打造，面向生产。 | No · 2026-07-16 | None | 14 |
-| [droidsaw](https://github.com/droidsaw/droidsaw) | Android Decompiler / MCP | DEX, Hermes, and React Native cross-layer analysis | DEX-to-Java, Hermes-to-JavaScript, cross-bridge taint analysis, SBOM generation, and auditing | Pure-Rust Android decompiler and security-audit suite. DEX → Java, Hermes → JavaScript. Cross-layer taint across the React Native bridge. CycloneDX SBOM + OpenVEX. CLI and MCP. Bytecode is not a security layer. | No · 2026-06-11 | None | 41 |
-| [Charles MCP Server](https://github.com/heizaheiza/Charles-mcp) | MCP | AI integration for Charles Proxy | Live traffic, historical sessions, and request analysis | Charles Proxy MCP server for AI agents with live capture, structured traffic analysis, and agent-friendly tool contracts | No · 2026-06-23 | [v3.0.3](https://github.com/heizaheiza/Charles-mcp/releases/tag/v3.0.3) · 2026-04-21 | 335 |
-| [Diaphora MCP](https://github.com/xTeardx/diaphora-mcp) | IDA / Diaphora / MCP | Automated binary diffing | IDA database export, function matching, call-graph changes, security triage, and patch reports | MCP server for automated binary diffing. | Yes · 2026-10-12 | [v1.1.0](https://github.com/xTeardx/diaphora-mcp/releases/tag/v1.1.0) · 2026-10-12 | 20 |
-| [Reverify](https://github.com/2akouwu/reverify) | MCP / CLI / Verification Layer | Deterministic validation of AI binary-reversing claims | Bytes, instructions, binary structures, behavioral equivalence, expression proofs, and a cross-session evidence ledger | Stop your AI from making things up — it proposes, deterministic tools decide, every claim checked against ground truth with evidence. Grounded facts and context survive resets. Reverse engineering is the proving ground. MCP server + CLI. | No · 2026-09-07 | [v0.11.0](https://github.com/2akouwu/reverify/releases/tag/v0.11.0) · 2026-09-04 | 1365 |
-| [usb-rea](https://github.com/emirmrkaljevic/usb-rea) | MCP / CLI | Infers a USB device protocol from captures and generates a driver | Interoperability work on USB gadgets that only ship a Windows vendor app (case LCDs, RGB, AIO coolers, mice): usbmon/USBPcap captures, labelled actions, protocol report and pyusb driver | Reverse Engineer any USB gadget: capture vendor-app traffic, infer the protocol with evidence, generate an open Python/libusb driver. CLI + MCP server. | Yes · 2026-12-05 | [v0.7.19](https://github.com/emirmrkaljevic/usb-rea/releases/tag/v0.7.19) · 2026-12-05 | 569 |
-| [Binfera](https://github.com/Karib0u/binfera) | Desktop Workstation / Web / CLI / MCP | Local decompilation and malware capability identification | Inspect PE, ELF, and Mach-O files in a browser or on the desktop, review capa rule matches, and compare binary versions | Drop any binary, get decompiled C, ATT&CK capabilities, code-origin attribution, and binary diffs in seconds, 100% locally in your browser or desktop, zero upload. | Yes · 2026-12-06 | [v1.2.0](https://github.com/Karib0u/binfera/releases/tag/v1.2.0) · 2026-12-01 | 27 |
-| [borer](https://github.com/imjustprism/borer) | Desktop Workstation / CLI / MCP | Independent Rust binary analysis engine | Multi-architecture disassembly, decompilation, and function-level emulation, with an evolving MCP interface | Blazing fast, Rust-based reverse engineering tool built for humans and AI. Next-generation binary analysis in pure Rust: desktop app, CLI and MCP server. | Yes · 2026-11-27 | [v0.3.2](https://github.com/imjustprism/borer/releases/tag/v0.3.2) · 2026-11-27 | 38 |
-| [ReverseAI](https://github.com/dagoSte/reverseai) | CLI / MCP | Isolated static analysis with byte-level evidence checks | Inspect local native binaries, APKs, or JS packages in offline containers and tie verifiable findings to file bytes | Static reverse engineering of untrusted files with verifiable, byte-anchored evidence. Open tools (Ghidra, JADX, LIEF, YARA-X, Babel) in locked offline containers, from the command line or from AI agents over MCP. | Yes · 2026-11-11 | [v0.9.0](https://github.com/dagoSte/reverseai/releases/tag/v0.9.0) · 2026-11-03 | 19 |
-| [Marrow](https://github.com/utabk/marrow) | Desktop Workstation / MCP Client | Third-party desktop interface for REA | Browse disassembly, pseudocode, and function graphs in a session shared with an AI client. Release docs use a separate REA 6.8 installation | Marrow (formerly REA Studio) is a desktop GUI for REA, the reverse engineering MCP: a classic code browser (listing, decompiler, function graph) and all 229 REA tools in one app for macOS, Windows and Linux, with your AI agent in the same session. | Yes · 2026-11-04 | [v0.1.2](https://github.com/utabk/marrow/releases/tag/v0.1.2) · 2026-11-04 | 16 |
-| [Traceglass](https://github.com/arhanali003/traceglass) | Skill | Software behavior tracing and release comparison | Trace feature entry points and outputs, compare two builds, and report source locations and open questions (beta) | Evidence-first reverse-engineering skills for Codex, Claude Code, and Antigravity. Trace features, compare releases, and explain software behavior. | Yes · 2026-11-06 | [v0.2.0b1](https://github.com/arhanali003/traceglass/releases/tag/v0.2.0b1) · 2026-11-06 | 5 |
+| Project | Best For | Updates | Stars |
+| :--- | :--- | :--- | :---: |
+| **[ReArk](https://github.com/lkimuk/ReArk)**<br><sub>Desktop Workstation / Agent</sub> | Inspect HarmonyOS, Android, and iOS packages and devices from one workbench | <sub>2026-10-28</sub><br>[v1.2.0](https://github.com/lkimuk/ReArk/releases/tag/v1.2.0) | ![1,029 stars](https://img.shields.io/badge/%E2%98%85-1%2C029-f3c969?labelColor=30363d) |
+| **[DexDec](https://github.com/asLody/dexdec)**<br><sub>Decompiler / MCP / Desktop Workstation</sub> | Decompile APK/DEX to Java or Kotlin on demand and share GUI context with AI | <sub>2026-08-25</sub><br>[v1.0.2](https://github.com/asLody/dexdec/releases/tag/v1.0.2) | ![141 stars](https://img.shields.io/badge/%E2%98%85-141-f3c969?labelColor=30363d) |
+| **[IDAssist](https://github.com/symgraph/IDAssist)**<br><sub>IDA AI Plugin / MCP Client</sub> | Use semantic search and agent tooling inside IDA | <sub>2026-12-04</sub><br>[2.4.0](https://github.com/symgraph/IDAssist/releases/tag/2.4.0) | ![918 stars](https://img.shields.io/badge/%E2%98%85-918-f3c969?labelColor=30363d) |
+| **[Cerberus RE](https://github.com/OwenPawl/cerberus-re-skill)**<br><sub>Skill / CLI / MCP</sub> | Correlate static and runtime evidence for Apple binaries (runtime analysis requires macOS) | <sub>2026-08-30</sub> | ![224 stars](https://img.shields.io/badge/%E2%98%85-224-f3c969?labelColor=30363d) |
+| **[leanrea](https://github.com/aicodeking/leanrea)**<br><sub>Skill</sub> | Triage Electron, native, or .NET programs with local CLI tools | <sub>2026-10-17</sub> | ![5,399 stars](https://img.shields.io/badge/%E2%98%85-5%2C399-f3c969?labelColor=30363d) |
+| **[Seep-Reverse-Lab](https://github.com/angusdevgo/Seep-Reverse-Lab)**<br><sub>Workstation / MCP / Skill</sub> | Orchestrate Android and native analysis while recording findings and authorization scope | <sub>2026-11-30</sub><br>[v1.15.0](https://github.com/angusdevgo/Seep-Reverse-Lab/releases/tag/v1.15.0) | ![2,648 stars](https://img.shields.io/badge/%E2%98%85-2%2C648-f3c969?labelColor=30363d) |
+| **[WinDbg MCP (third-party)](https://github.com/memoryforensics1/windbg-mcp)**<br><sub>WinDbg / MCP</sub> | Connect MCP clients to WinDbg kernel and user-mode debugging, including DbgEng and TTD | <sub>2026-10-07</sub> | ![47 stars](https://img.shields.io/badge/%E2%98%85-47-f3c969?labelColor=30363d) |
+| **[GhidraMCP](https://github.com/LaurieWired/GhidraMCP)**<br><sub>Ghidra Plugin / MCP</sub> | Expose Ghidra decompilation and function information to AI clients | <sub>2026-10-10</sub><br>[2.0](https://github.com/LaurieWired/GhidraMCP/releases/tag/2.0) | ![12,196 stars](https://img.shields.io/badge/%E2%98%85-12%2C196-f3c969?labelColor=30363d) |
+| **[VortexDBG](https://github.com/carlosadrianosj/VortexDBG)**<br><sub>Android Emulator / MCP</sub> | Emulate Android native libraries and DEX/Java together off-device and inspect JNI calls | <sub>2026-07-16</sub> | ![14 stars](https://img.shields.io/badge/%E2%98%85-14-f3c969?labelColor=30363d) |
+| **[droidsaw](https://github.com/droidsaw/droidsaw)**<br><sub>Android Decompiler / MCP</sub> | Inspect DEX, Hermes, and code paths across the React Native JS/Java bridge | <sub>2026-06-11</sub> | ![41 stars](https://img.shields.io/badge/%E2%98%85-41-f3c969?labelColor=30363d) |
+| **[Charles MCP Server](https://github.com/heizaheiza/Charles-mcp)**<br><sub>MCP</sub> | Query live Charles Proxy traffic and recorded sessions from AI clients | <sub>2026-06-23</sub><br>[v3.0.3](https://github.com/heizaheiza/Charles-mcp/releases/tag/v3.0.3) | ![335 stars](https://img.shields.io/badge/%E2%98%85-335-f3c969?labelColor=30363d) |
+| **[Diaphora MCP](https://github.com/xTeardx/diaphora-mcp)**<br><sub>IDA / Diaphora / MCP</sub> | Compare IDA databases, match functions, and inspect call-graph changes | <sub>2026-10-12</sub><br>[v1.1.0](https://github.com/xTeardx/diaphora-mcp/releases/tag/v1.1.0) | ![20 stars](https://img.shields.io/badge/%E2%98%85-20-f3c969?labelColor=30363d) |
+| **[Reverify](https://github.com/2akouwu/reverify)**<br><sub>MCP / CLI / Verification Layer</sub> | Verify AI binary analysis claims against bytes, instructions, and behavior | <sub>2026-09-07</sub><br>[v0.11.0](https://github.com/2akouwu/reverify/releases/tag/v0.11.0) | ![1,365 stars](https://img.shields.io/badge/%E2%98%85-1%2C365-f3c969?labelColor=30363d) |
+| **[usb-rea](https://github.com/emirmrkaljevic/usb-rea)**<br><sub>MCP / CLI</sub> | Infer protocols from USB captures and generate drivers for devices with Windows-only vendor software | <sub>2026-12-05</sub><br>[v0.7.19](https://github.com/emirmrkaljevic/usb-rea/releases/tag/v0.7.19) | ![569 stars](https://img.shields.io/badge/%E2%98%85-569-f3c969?labelColor=30363d) |
+| **[Binfera](https://github.com/Karib0u/binfera)**<br><sub>Desktop Workstation / Web / CLI / MCP</sub> | Inspect PE, ELF, or Mach-O locally and review capa matches and version diffs | <sub>2026-12-06</sub><br>[v1.2.0](https://github.com/Karib0u/binfera/releases/tag/v1.2.0) | ![27 stars](https://img.shields.io/badge/%E2%98%85-27-f3c969?labelColor=30363d) |
+| **[borer](https://github.com/imjustprism/borer)**<br><sub>Desktop Workstation / CLI / MCP</sub> | Decompile and emulate functions across architectures in Rust (MCP support is evolving) | <sub>2026-11-27</sub><br>[v0.3.2](https://github.com/imjustprism/borer/releases/tag/v0.3.2) | ![38 stars](https://img.shields.io/badge/%E2%98%85-38-f3c969?labelColor=30363d) |
+| **[ReverseAI](https://github.com/dagoSte/reverseai)**<br><sub>CLI / MCP</sub> | Inspect binaries, APKs, or JS packages offline and trace findings to file bytes | <sub>2026-11-11</sub><br>[v0.9.0](https://github.com/dagoSte/reverseai/releases/tag/v0.9.0) | ![19 stars](https://img.shields.io/badge/%E2%98%85-19-f3c969?labelColor=30363d) |
+| **[Marrow](https://github.com/utabk/marrow)**<br><sub>Desktop Workstation / MCP Client</sub> | Browse REA pseudocode and call graphs in a shared AI session (docs use a separate REA 6.8 install) | <sub>2026-11-04</sub><br>[v0.1.2](https://github.com/utabk/marrow/releases/tag/v0.1.2) | ![16 stars](https://img.shields.io/badge/%E2%98%85-16-f3c969?labelColor=30363d) |
+| **[Traceglass](https://github.com/arhanali003/traceglass)**<br><sub>Skill</sub> | Trace feature entry points and outputs, compare builds, and report source locations (beta) | <sub>2026-11-06</sub><br>[v0.2.0b1](https://github.com/arhanali003/traceglass/releases/tag/v0.2.0b1) | ![5 stars](https://img.shields.io/badge/%E2%98%85-5-f3c969?labelColor=30363d) |
 
 ## Resources and Verification Examples
 
@@ -349,10 +369,10 @@ A project should meet at least one of the following criteria:
 * Provide an AI interface for browser, device, or traffic-capture tools;
 * Provide a complete reverse engineering agent or workstation.
 
-Please include the following when submitting a project:
+Include the GitHub repository, tool type, and one concrete use case. The scheduled update fills in the latest commit date, release, and star count.
 
 ```markdown
-| [Project Name](Project URL) | Project Type | One-Sentence Core Focus | Primary Use Case |
+| **[Project Name](GitHub repository URL)**<br><sub>Tool Type</sub> | One sentence describing the use case | | |
 ```
 
 You may also include:

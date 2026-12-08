@@ -74,7 +74,11 @@ Outro stays unchanged.
         self.assertIn("A tool &#124; for reverse engineering", updated)
         self.assertIn("是 · 2026-06-01", updated)
         self.assertIn("[v1.2.3](https://github.com/example/tool/releases/tag/v1.2.3) · 2026-05-20", updated)
-        self.assertIn("| 1234 |", updated)
+        self.assertIn("| --- | --- | --- | --- | --- | --- | --- | :---: |", updated)
+        self.assertIn(
+            "| ![1,234 stars](https://img.shields.io/badge/%E2%98%85-1%2C234-f3c969?labelColor=30363d) |",
+            updated,
+        )
 
     def test_second_update_is_idempotent(self):
         original = """| 项目 | 形态 | 核心定位 | 适用场景 |
@@ -108,14 +112,16 @@ Outro stays unchanged.
     def test_transfetch_failure_prefix_does_not_accumulate(self):
         # Running the updater twice on a transiently-failing row must not stack
         # "⚠️ ⚠️ ..." prefixes on the description cell.
-        once = """| 项目 | 形态 | 核心定位 | 适用场景 | GitHub 简介 | 最近更新 | 最新 Release |
-| --- | --- | --- | --- | --- | --- | --- |
-| [Tool](https://github.com/example/tool) | MCP | 人工定位 | 人工场景 | Old description | 否 · 2020-01-01 | 暂无 |
+        once = """| 项目 | 形态 | 核心定位 | 适用场景 | GitHub 简介 | 最近更新 | 最新 Release | Stars |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [Tool](https://github.com/example/tool) | MCP | 人工定位 | 人工场景 | Old description | 否 · 2020-01-01 | 暂无 | 1234 |
 """
         first, _, _ = update_readme(once, {}, today=date(2026, 7, 13))
         second, _, _ = update_readme(first, {}, today=date(2026, 7, 13))
         self.assertEqual(second.count("⚠️"), 1)
         self.assertIn("⚠️ Old description", second)
+        self.assertIn("| ![1,234 stars](", second)
+        self.assertEqual(first, second)
 
     def test_fetch_failure_without_previous_values_is_localized(self):
         original = """| 项目 | 形态 | 核心定位 | 适用场景 |
@@ -165,7 +171,7 @@ Outro stays unchanged.
             updated,
         )
         self.assertIn("Yes · 2026-06-01", updated)
-        self.assertIn("| 1234 |", updated)
+        self.assertIn("| ![1,234 stars](", updated)
 
     def test_english_empty_metadata_values_are_localized(self):
         metadata = RepositoryMetadata(
@@ -192,7 +198,7 @@ Outro stays unchanged.
         )
 
         self.assertIn("最新 Release | Stars |", updated)
-        self.assertIn("| 1234 |", updated)
+        self.assertIn("| ![1,234 stars](", updated)
         self.assertEqual(updated.count("Stars"), 1)
 
     def test_archived_repository_is_marked_deprecated(self):
@@ -202,6 +208,7 @@ Outro stays unchanged.
             release_tag="v1.2.3",
             release_published_at="2026-05-20T08:30:00Z",
             release_url="https://github.com/example/tool/releases/tag/v1.2.3",
+            stargazers_count=0,
             status=RepositoryStatus.ARCHIVED,
         )
         original = """| 项目 | 形态 | 核心定位 | 适用场景 | GitHub 简介 | 最近更新 | 最新 Release |
@@ -212,7 +219,7 @@ Outro stays unchanged.
             original, {("example", "tool"): metadata}, today=date(2026, 7, 13)
         )
         self.assertIn("🗄️ 已废弃", updated)
-        self.assertIn("| 已废弃 | 暂无 |", updated)
+        self.assertIn("| 已废弃 | 暂无 | ![0 stars](", updated)
         self.assertNotIn("Old description", updated)
         self.assertNotIn("2020-01-01", updated)
 

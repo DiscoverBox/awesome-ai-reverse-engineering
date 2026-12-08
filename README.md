@@ -52,43 +52,65 @@ Awesome AI Reverse Engineering 收集 AI 辅助逆向工具，覆盖 JavaScript 
 
 ## 快速选型
 
-| 需求                              | 推荐项目                              |
-| ------------------------------- | --------------------------------- |
-| 普通网页签名、参数和 Cookie 定位            | [JS Reverse MCP](https://github.com/zhizhuodemao/js-reverse-mcp)                    |
-| 综合型 JS、WASM、AST 和网络分析           | [jshookmcp](https://github.com/vmoranv/jshookmcp)                         |
-| 将浏览器加密函数封装成接口                   | [js-reverse-automation--skill](https://github.com/Fausto-404/js-reverse-automation--skill)      |
-| 将网站流量转换为可复用 API 客户端              | [reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer)              |
+### Web 与浏览器
+
+| 需求 | 推荐项目 |
+| --- | --- |
+| 普通网页签名、参数和 Cookie 定位 | [JS Reverse MCP](https://github.com/zhizhuodemao/js-reverse-mcp) |
+| 综合型 JS、WASM、AST 和网络分析 | [jshookmcp](https://github.com/vmoranv/jshookmcp) |
+| 将浏览器加密函数封装成接口 | [js-reverse-automation--skill](https://github.com/Fausto-404/js-reverse-automation--skill) |
+| 将网站流量转换为可复用 API 客户端 | [reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer) |
 | 证据采样与本地复现准备 | [JS Reverse MCP](https://github.com/zhizhuodemao/js-reverse-mcp)（源码/网络导出） |
-| 反检测浏览器环境                        | [Camoufox MCP Server](https://github.com/whit3rabbit/camoufox-mcp)               |
-| IDA 9.4+ 的 GUI 与无头 AI 分析       | [Hex-Rays IDA MCP](https://github.com/HexRaysSA/ida-mcp)                     |
+| 反检测浏览器环境 | [Camoufox MCP Server](https://github.com/whit3rabbit/camoufox-mcp) |
+| 引擎级 JS、JSVMP、WASM 追踪 | [Firefox-Reverse](https://github.com/WhiteNightShadow/firefox-reverse) |
+
+### IDA 与 Ghidra
+
+| 需求 | 推荐项目 |
+| --- | --- |
+| IDA 9.4+ 的 GUI 与无头 AI 分析 | [Hex-Rays IDA MCP](https://github.com/HexRaysSA/ida-mcp) |
 | 通过 SQL 实时读写 IDA 数据库 | [IDASQL](https://github.com/allthingsida/idasql)（CLI / HTTP / MCP；IDA 9.2–9.5） |
 | 通过 idalib 使用第三方 IDA MCP | [IDA Pro MCP](https://github.com/mrexodia/ida-pro-mcp)（使用 `idalib-mcp`；新环境优先官方实现） |
-| IDA 文件导出后交给 AI 分析               | [IDA-NO-MCP](https://github.com/P4nda0s/IDA-NO-MCP)                        |
+| IDA 文件导出后交给 AI 分析 | [IDA-NO-MCP](https://github.com/P4nda0s/IDA-NO-MCP) |
 | 无头 IDA 服务 | [ida-mcp-rs](https://github.com/blacktop/ida-mcp-rs)（v9.5.x 对应 IDA 9.5；旧版 IDA 需匹配版本） |
-| 多个 IDA 实例并行分析                  | [ida-multi-mcp](https://github.com/MeroZemory/ida-multi-mcp)                 |
+| 多个 IDA 实例并行分析 | [ida-multi-mcp](https://github.com/MeroZemory/ida-multi-mcp) |
 | IDA 内直接使用多种 AI 模型 | [Gepetto](https://github.com/JusticeRage/Gepetto)（需 IDA/Hex-Rays；支持本地模型） |
-| Ghidra GUI 与无头 AI 分析          | [Ghidra MCP Server](https://github.com/bethington/ghidra-mcp)                 |
-| radare2 接入 AI Agent              | [Radare2 MCP Server](https://github.com/radareorg/radare2-mcp)                |
-| Binary Ninja 6.0 AI 集成           | [Binary Ninja 内置 MCP](https://binary.ninja/2026/09/03/binary-ninja-6.0-krypton.html) |
-| WinDbg 转储、用户态与内核调试       | [WinDbg 官方 MCP](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/set-up-windbg-mcp) |
-| x64dbg / x32dbg 动态调试           | [x64dbg-mcp](https://github.com/SetsunaYukiOvO/x64dbg-mcp)                  |
-| Cheat Engine 内存分析              | [Cheat Engine MCP Bridge](https://github.com/miscusi-peek/cheatengine-mcp-bridge) |
+| Ghidra GUI 与无头 AI 分析 | [Ghidra MCP Server](https://github.com/bethington/ghidra-mcp) |
+
+### 二进制与原生程序
+
+| 需求 | 推荐项目 |
+| --- | --- |
+| radare2 接入 AI Agent | [Radare2 MCP Server](https://github.com/radareorg/radare2-mcp) |
+| Binary Ninja 6.0 AI 集成 | [Binary Ninja 内置 MCP](https://binary.ninja/2026/09/03/binary-ninja-6.0-krypton.html) |
+| WinDbg 转储、用户态与内核调试 | [WinDbg 官方 MCP](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/set-up-windbg-mcp) |
+| x64dbg / x32dbg 动态调试 | [x64dbg-mcp](https://github.com/SetsunaYukiOvO/x64dbg-mcp) |
+| Cheat Engine 内存分析 | [Cheat Engine MCP Bridge](https://github.com/miscusi-peek/cheatengine-mcp-bridge) |
 | .NET 多程序集与版本差分 | [DecompilerServer](https://github.com/pardeike/DecompilerServer)（需 .NET 10） |
-| .NET 程序反编译                    | [ILSpy-Mcp](https://github.com/bivex/ILSpy-Mcp)                            |
-| Python 代码反混淆与 AI 辅助分析        | [de4py](https://github.com/Fadi002/de4py)                                  |
-| 多工具二进制自动化平台                     | [revula](https://github.com/president-xd/revula)                            |
-| 本地 Agent 逆向与证据管理               | [REA](https://github.com/morluto/rea)                                      |
-| 综合恶意软件、取证与二进制分析               | [Reversecore MCP](https://github.com/sjkim1127/Reversecore_MCP)             |
-| Android API 提取和调用链分析            | [Android Reverse Engineering Skill](https://github.com/SimoneAvogadro/android-reverse-engineering-skill) |
+| .NET 程序反编译 | [ILSpy-Mcp](https://github.com/bivex/ILSpy-Mcp) |
+| Python 代码反混淆与 AI 辅助分析 | [de4py](https://github.com/Fadi002/de4py) |
+| 多工具二进制自动化平台 | [revula](https://github.com/president-xd/revula) |
+| 本地 Agent 逆向与证据管理 | [REA](https://github.com/morluto/rea) |
+| 综合恶意软件、取证与二进制分析 | [Reversecore MCP](https://github.com/sjkim1127/Reversecore_MCP) |
+
+### 移动端
+
+| 需求 | 推荐项目 |
+| --- | --- |
+| Android API 提取和调用链分析 | [Android Reverse Engineering Skill](https://github.com/SimoneAvogadro/android-reverse-engineering-skill) |
 | 无 GUI 的 APK/DEX 静态分析 | [jadx-headless-mcp](https://github.com/1013503897/jadx-headless-mcp) |
-| JADX 内交互式 AI 分析                 | [JADX-AI-MCP](https://github.com/zinja-coder/jadx-ai-mcp)                       |
+| JADX 内交互式 AI 分析 | [JADX-AI-MCP](https://github.com/zinja-coder/jadx-ai-mcp) |
 | Apktool 解包、Smali 分析与重建 | [官方 Apktool CLI](https://github.com/iBotPeaches/Apktool) + 编码 Agent（非 MCP） |
-| Android 原生 SO（.so）逆向           | [SOMCP](https://github.com/bilieebiliee1-design/SOMCP)                              |
-| Android 多设备全栈动态分析              | [FIRERPA](https://github.com/firerpa/lamda)                                |
+| Android 原生 SO（.so）逆向 | [SOMCP](https://github.com/bilieebiliee1-design/SOMCP) |
+| Android 多设备全栈动态分析 | [FIRERPA](https://github.com/firerpa/lamda) |
 | Android Frida 动态插桩 | [frida-analykit](https://github.com/ZSA233/frida-analykit)（v2.1.4；`frida>=16.5.9,<18`，须验证目标设备） |
-| mitmproxy 流量检查、修改与重放          | [mitmproxy-mcp](https://github.com/snapspecter/mitmproxy-mcp)               |
-| 一体化协议分析工作站                      | [Anything Analyzer](https://github.com/Mouseww/anything-analyzer)                 |
-| 引擎级 JS、JSVMP、WASM 追踪            | [Firefox-Reverse](https://github.com/WhiteNightShadow/firefox-reverse)                   |
+
+### 流量与协议
+
+| 需求 | 推荐项目 |
+| --- | --- |
+| mitmproxy 流量检查、修改与重放 | [mitmproxy-mcp](https://github.com/snapspecter/mitmproxy-mcp) |
+| 一体化协议分析工作站 | [Anything Analyzer](https://github.com/Mouseww/anything-analyzer) |
 
 ## 原厂接口参考
 
@@ -104,25 +126,25 @@ Awesome AI Reverse Engineering 收集 AI 辅助逆向工具，覆盖 JavaScript 
 
 ### 综合型 MCP
 
-| 项目 | 形态 | 核心定位 | 适用场景 | GitHub 简介 | 最近更新 | 最新 Release | Stars |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [jshookmcp](https://github.com/vmoranv/jshookmcp) | MCP | 综合型 AI JS 安全分析平台 | 浏览器自动化、CDP、网络监控、JS Hook、WASM、Source Map、AST 变换 | A search-first, profile-aware reverse-engineering workspace for AI agents — 735 tools across 36 domains in one MCP server. | 是 · 2026-12-01 | [release-0.4.6](https://github.com/vmoranv/jshookmcp/releases/tag/release-0.4.6) · 2026-11-16 | 2144 |
-| [JS Reverse MCP](https://github.com/zhizhuodemao/js-reverse-mcp) | MCP | 面向真实浏览器运行时的 JS 调试工具 | 请求参数、动态 Cookie、WebSocket、调用链和关键函数定位 | AI Agent-first JS 逆向 MCP Server：有头 Chrome 调试、断点、网络/WebSocket 分析、Patchright 反检测，可选 CloakBrowser。 | 否 · 2026-09-03 | [v4.0.5](https://github.com/zhizhuodemao/js-reverse-mcp/releases/tag/v4.0.5) · 2026-09-03 | 3119 |
-| [JSReverser-MCP](https://github.com/NoOne-hub/JSReverser-MCP) | MCP / 工作流 | 标准化 Web 逆向流程 | 页面观察、运行时采样、本地复现、补环境和证据沉淀 | JSReverser-MCP 是一个面向 JavaScript 逆向分析的 MCP 工具，专门用于帮助开发者在真实浏览器环境中高效定位前端核心逻辑。它 将脚本检索、断点调试、函数 Hook、网络请求追踪、调用链分析、混淆还原和风险评估整合为统一能力，可直接接入 Claude、 Codex、Cursor 等支持 MCP 的客户端。你可以连接已开启的 Chrome，在登录态页面下持续采样请求参数与返回数据，快速定位签名、 加密、鉴权和关键业务流程。工具同时支持自动化页面操作与结构化报告导出，适合用于接口分析、安全研究、前端调试与工程排障等 场景 | 否 · 2026-05-31 | [v2.0.4](https://github.com/NoOne-hub/JSReverser-MCP/releases/tag/v2.0.4) · 2026-05-31 | 1069 |
+| 项目 | 用途 | 更新 | Stars |
+| :--- | :--- | :--- | :---: |
+| **[jshookmcp](https://github.com/vmoranv/jshookmcp)**<br><sub>MCP</sub> | 综合分析网页 JS、WASM 和网络流量，支持 CDP 与 AST 变换 | <sub>2026-12-01</sub><br>[release-0.4.6](https://github.com/vmoranv/jshookmcp/releases/tag/release-0.4.6) | ![2,144 stars](https://img.shields.io/badge/%E2%98%85-2%2C144-f3c969?labelColor=30363d) |
+| **[JS Reverse MCP](https://github.com/zhizhuodemao/js-reverse-mcp)**<br><sub>MCP</sub> | 在真实浏览器里定位请求参数、Cookie 和调用链 | <sub>2026-09-03</sub><br>[v4.0.5](https://github.com/zhizhuodemao/js-reverse-mcp/releases/tag/v4.0.5) | ![3,119 stars](https://img.shields.io/badge/%E2%98%85-3%2C119-f3c969?labelColor=30363d) |
+| **[JSReverser-MCP](https://github.com/NoOne-hub/JSReverser-MCP)**<br><sub>MCP / 工作流</sub> | 采集网页运行时证据，并按固定流程在本地复现 | <sub>2026-05-31</sub><br>[v2.0.4](https://github.com/NoOne-hub/JSReverser-MCP/releases/tag/v2.0.4) | ![1,069 stars](https://img.shields.io/badge/%E2%98%85-1%2C069-f3c969?labelColor=30363d) |
 
 ### JS 逆向 Skill
 
-| 项目 | 形态 | 核心定位 | 适用场景 | GitHub 简介 | 最近更新 | 最新 Release | Stars |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [hello_js_reverse_skill](https://github.com/WhiteNightShadow/hello_js_reverse_skill) | Skill | 基于反检测浏览器的完整 JS 逆向流程 | 网络捕获、源码定位、Hook、算法还原和本地复现 | 🔧 AI-powered JS逆向工程 Skill —— 覆盖加密还原、混淆分析、动态Cookie、WASM逆向、协议对抗等全链路场景，通过 Node.js 实现算法还原与模拟请求。适配 Claude Code / Claude.ai / 其他AI编码工具 | 是 · 2026-12-07 | [v3.19.0](https://github.com/WhiteNightShadow/hello_js_reverse_skill/releases/tag/v3.19.0) · 2026-12-07 | 1456 |
-| [js-reverse-automation--skill](https://github.com/Fausto-404/js-reverse-automation--skill) | Skill | JS 逆向成果服务化 | JSRPC、Flask、autoDecoder、请求加密和响应解密 | 结合chrome-devtools-mcp的能力并加上Skill的规范，实现JSRPC+Flask+autoDecoder方案的前端JS逆向自动化分析，提升JS逆向的效率 | 是 · 2026-10-10 | [v2.2](https://github.com/Fausto-404/js-reverse-automation--skill/releases/tag/v2.2) · 2026-09-18 | 619 |
-| [xbsReverseSkill](https://github.com/lwjjike/xbsReverseSkill) | Skill 套件 | 模块化 Web 逆向能力 | AST、纯算法、协议分析、浏览器补环境 | Ai逆向的skill目录 | 否 · 2026-07-21 | [v1.0.0](https://github.com/lwjjike/xbsReverseSkill/releases/tag/v1.0.0) · 2026-03-28 | 393 |
+| 项目 | 用途 | 更新 | Stars |
+| :--- | :--- | :--- | :---: |
+| **[hello_js_reverse_skill](https://github.com/WhiteNightShadow/hello_js_reverse_skill)**<br><sub>Skill</sub> | 串联网络捕获、源码定位和 JS 算法还原 | <sub>2026-12-07</sub><br>[v3.19.0](https://github.com/WhiteNightShadow/hello_js_reverse_skill/releases/tag/v3.19.0) | ![1,456 stars](https://img.shields.io/badge/%E2%98%85-1%2C456-f3c969?labelColor=30363d) |
+| **[js-reverse-automation--skill](https://github.com/Fausto-404/js-reverse-automation--skill)**<br><sub>Skill</sub> | 把浏览器里的加解密函数封装成可调用接口 | <sub>2026-10-10</sub><br>[v2.2](https://github.com/Fausto-404/js-reverse-automation--skill/releases/tag/v2.2) | ![619 stars](https://img.shields.io/badge/%E2%98%85-619-f3c969?labelColor=30363d) |
+| **[xbsReverseSkill](https://github.com/lwjjike/xbsReverseSkill)**<br><sub>Skill 套件</sub> | 按任务组合 AST 分析、协议分析和浏览器环境模拟 | <sub>2026-07-21</sub><br>[v1.0.0](https://github.com/lwjjike/xbsReverseSkill/releases/tag/v1.0.0) | ![393 stars](https://img.shields.io/badge/%E2%98%85-393-f3c969?labelColor=30363d) |
 
 ### 定制浏览器与引擎级分析
 
-| 项目 | 形态 | 核心定位 | 适用场景 | GitHub 简介 | 最近更新 | 最新 Release | Stars |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [Firefox-Reverse](https://github.com/WhiteNightShadow/firefox-reverse) | 定制浏览器 / Agent | 引擎级 JS、JSVMP 和 WASM 追踪 | 高级混淆、动态代码和底层执行轨迹分析 | 🦊 内置 AI 逆向 Agent 的 Firefox — 通用 JS/JSVMP/WASM/签名逆向工作站，SpiderMonkey 引擎层非侵入 trace，把加密参数从黑盒还原成不依赖浏览器的纯算法 | 是 · 2026-11-24 | [v0.27.2](https://github.com/WhiteNightShadow/firefox-reverse/releases/tag/v0.27.2) · 2026-11-09 | 1037 |
+| 项目 | 用途 | 更新 | Stars |
+| :--- | :--- | :--- | :---: |
+| **[Firefox-Reverse](https://github.com/WhiteNightShadow/firefox-reverse)**<br><sub>定制浏览器 / Agent</sub> | 在 Firefox 引擎层追踪 JS、JSVMP 和 WASM 执行 | <sub>2026-11-24</sub><br>[v0.27.2](https://github.com/WhiteNightShadow/firefox-reverse/releases/tag/v0.27.2) | ![1,037 stars](https://img.shields.io/badge/%E2%98%85-1%2C037-f3c969?labelColor=30363d) |
 
 ## IDA Pro 生态
 
@@ -130,15 +152,15 @@ Awesome AI Reverse Engineering 收集 AI 辅助逆向工具，覆盖 JavaScript 
 
 > [IDA Pro MCP 上游](https://github.com/mrexodia/ida-pro-mcp#installation-gui)已推荐 Hex-Rays 官方实现，并计划弃用旧 GUI MCP 插件；继续使用该项目时，上游建议改用 `idalib-mcp`。官方实现要求 IDA 9.4+、idalib 和 Python 3.11+；旧版 IDA 的兼容性应按具体发布版与安装方式核对。[ida-mcp-rs](https://github.com/blacktop/ida-mcp-rs#install) 的版本与 IDA 对应，v9.5.x 需要正式版 IDA 9.5，不能直接套用到旧版或 9.5 beta。
 
-| 项目 | 形态 | 核心定位 | 适用场景 | GitHub 简介 | 最近更新 | 最新 Release | Stars |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [Hex-Rays IDA MCP](https://github.com/HexRaysSA/ida-mcp) | IDA 插件 / MCP | 原厂 Code Mode 与数据库协调接口 | IDAPython 分析、GUI 与无头共享数据库、多数据库和多 Agent 协作 | Official Hex-Rays IDA MCP Server. | 是 · 2026-12-04 | [v20261204.0.1](https://github.com/HexRaysSA/ida-mcp/releases/tag/v20261204.0.1) · 2026-12-04 | 1746 |
-| [IDA Pro MCP](https://github.com/mrexodia/ida-pro-mcp) | MCP / idalib | AI 直接读取和操作 IDA Pro | 使用 `idalib-mcp` 进行反编译、交叉引用与符号整理；旧 GUI 插件不再推荐 | AI-powered reverse engineering assistant that bridges IDA Pro with language models through MCP. | 是 · 2026-12-02 | [1.4.0](https://github.com/mrexodia/ida-pro-mcp/releases/tag/1.4.0) · 2025-10-06 | 13711 |
-| [IDASQL](https://github.com/allthingsida/idasql) | IDA 插件 / CLI / HTTP / MCP | 通过实时 SQL 虚拟表读写 IDA 数据库 | GUI 与无头分析、函数与交叉引用查询、类型恢复、重命名和注释 | Vibe Reverse Engineer with IDA Pro: An interface for IDA in SQL via live virtual tables. Don't let appearances deceive you! :) | 是 · 2026-11-12 | [v0.0.20](https://github.com/allthingsida/idasql/releases/tag/v0.0.20) · 2026-11-12 | 486 |
-| [IDA-NO-MCP](https://github.com/P4nda0s/IDA-NO-MCP) | IDA 插件 / 导出工具 | 将 IDA 数据导出后交给 AI IDE 分析 | 大规模代码索引、低交互成本分析 | Say goodbye to the complex, verbose, and laggy interaction mode of IDA Pro MCP | 否 · 2026-07-26 | 暂无 | 2089 |
-| [Gepetto](https://github.com/JusticeRage/Gepetto) | IDA AI 插件 | IDA 内多模型函数分析 | 函数解释、重命名与本地或云端模型辅助 | IDA plugin which queries language models to speed up reverse-engineering | 否 · 2026-08-15 | [v1.5.1](https://github.com/JusticeRage/Gepetto/releases/tag/v1.5.1) · 2025-11-19 | 3497 |
-| [ida-mcp-rs](https://github.com/blacktop/ida-mcp-rs) | MCP | Rust 实现的无头 IDA 服务 | 服务端部署、自动化流水线 | Headless IDA Pro MCP Server | 是 · 2026-12-03 | [v9.5.2](https://github.com/blacktop/ida-mcp-rs/releases/tag/v9.5.2) · 2026-12-03 | 920 |
-| [ida-multi-mcp](https://github.com/MeroZemory/ida-multi-mcp) | IDA 插件 / MCP | 通过单个端点管理多个 IDA 实例 | 多二进制并行分析、跨样本函数相似性搜索和恶意软件组件关联 | Multi-instance IDA Pro MCP server — analyze multiple binaries simultaneously through a single MCP endpoint. | 是 · 2026-09-19 | 暂无 | 477 |
+| 项目 | 用途 | 更新 | Stars |
+| :--- | :--- | :--- | :---: |
+| **[Hex-Rays IDA MCP](https://github.com/HexRaysSA/ida-mcp)**<br><sub>IDA 插件 / MCP</sub> | 用 Hex-Rays 官方 MCP 协调 GUI 与无头 IDA，共享分析数据库 | <sub>2026-12-04</sub><br>[v20261204.0.1](https://github.com/HexRaysSA/ida-mcp/releases/tag/v20261204.0.1) | ![1,746 stars](https://img.shields.io/badge/%E2%98%85-1%2C746-f3c969?labelColor=30363d) |
+| **[IDA Pro MCP](https://github.com/mrexodia/ida-pro-mcp)**<br><sub>MCP / idalib</sub> | 用 `idalib-mcp` 做反编译、交叉引用查询和符号整理 | <sub>2026-12-02</sub><br>[1.4.0](https://github.com/mrexodia/ida-pro-mcp/releases/tag/1.4.0) | ![13,711 stars](https://img.shields.io/badge/%E2%98%85-13%2C711-f3c969?labelColor=30363d) |
+| **[IDASQL](https://github.com/allthingsida/idasql)**<br><sub>IDA 插件 / CLI / HTTP / MCP</sub> | 通过 SQL 查询函数、类型和交叉引用，并修改当前 IDA 数据库 | <sub>2026-11-12</sub><br>[v0.0.20](https://github.com/allthingsida/idasql/releases/tag/v0.0.20) | ![486 stars](https://img.shields.io/badge/%E2%98%85-486-f3c969?labelColor=30363d) |
+| **[IDA-NO-MCP](https://github.com/P4nda0s/IDA-NO-MCP)**<br><sub>IDA 插件 / 导出工具</sub> | 批量导出 IDA 分析结果，交给 AI 编码工具建立索引 | <sub>2026-07-26</sub> | ![2,089 stars](https://img.shields.io/badge/%E2%98%85-2%2C089-f3c969?labelColor=30363d) |
+| **[Gepetto](https://github.com/JusticeRage/Gepetto)**<br><sub>IDA AI 插件</sub> | 在 IDA 中调用本地或云端模型解释函数、建议命名 | <sub>2026-08-15</sub><br>[v1.5.1](https://github.com/JusticeRage/Gepetto/releases/tag/v1.5.1) | ![3,497 stars](https://img.shields.io/badge/%E2%98%85-3%2C497-f3c969?labelColor=30363d) |
+| **[ida-mcp-rs](https://github.com/blacktop/ida-mcp-rs)**<br><sub>MCP</sub> | 在服务器或流水线中运行无头 IDA 分析 | <sub>2026-12-03</sub><br>[v9.5.2](https://github.com/blacktop/ida-mcp-rs/releases/tag/v9.5.2) | ![920 stars](https://img.shields.io/badge/%E2%98%85-920-f3c969?labelColor=30363d) |
+| **[ida-multi-mcp](https://github.com/MeroZemory/ida-multi-mcp)**<br><sub>IDA 插件 / MCP</sub> | 通过一个端点并行分析多份二进制，比较跨样本函数 | <sub>2026-09-19</sub> | ![477 stars](https://img.shields.io/badge/%E2%98%85-477-f3c969?labelColor=30363d) |
 
 > IDASQL 需 IDA Pro 9.2–9.5 及对应版本的构建；无头模式使用 idalib，伪代码功能需 Hex-Rays 反编译器。SQL 虚拟表直接操作当前 IDA 数据库，修改会立即反映在 IDA 中。
 
@@ -146,15 +168,15 @@ Awesome AI Reverse Engineering 收集 AI 辅助逆向工具，覆盖 JavaScript 
 
 > Ghidra 的 MCP 服务、原生扩展、内置 AI 插件、无头自动化接口以及以 Ghidra 为分析后端的 Agent。
 
-| 项目 | 形态 | 核心定位 | 适用场景 | GitHub 简介 | 最近更新 | 最新 Release | Stars |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [Ghidra MCP Server](https://github.com/bethington/ghidra-mcp) | Ghidra 插件 / MCP | 综合型 Ghidra MCP 服务 | GUI 与无头分析、批量操作、P-code、调试器和团队协作 | Ghidra MCP Server — 200+ MCP tools for AI-powered reverse engineering. GUI plugin + headless server, lazy tool loading, convention enforcement, batch operations, Ghidra Server integration, and Docker deployment. | 是 · 2026-11-28 | [v7.1.0](https://github.com/bethington/ghidra-mcp/releases/tag/v7.1.0) · 2026-11-24 | 6457 |
-| [auto-re-agent](https://github.com/Dryxio/reagent) | Agent / Ghidra 后端 | 自动重建并验证二进制中的 C/C++ 函数 | 反编译证据收集、候选源码生成、构建测试和一致性检查 | Reconstruct and validate C/C++ code from compiled programs with AI. | 是 · 2026-09-09 | [v0.4.0](https://github.com/Dryxio/reagent/releases/tag/v0.4.0) · 2026-09-09 | 2484 |
-| [reverse-engineering-assistant](https://github.com/cyberkaida/reverse-engineering-assistant) | Ghidra 插件 / MCP | Ghidra 逆向任务接口 | 反编译、函数与数据类型分析、重命名和注释 | MCP server for reverse engineering tasks in Ghidra 👩‍💻 | 是 · 2026-11-28 | [v7.3.2](https://github.com/cyberkaida/reverse-engineering-assistant/releases/tag/v7.3.2) · 2026-11-13 | 1001 |
-| [GhidrAssistMCP](https://github.com/symgraph/GhidrAssistMCP) | Ghidra 原生扩展 / MCP | Ghidra 内置 MCP 服务 | 原生界面中的实时二进制分析和 Agent 工具调用 | An native MCP server extension for Ghidra | 是 · 2026-11-23 | [3.1.0](https://github.com/symgraph/GhidrAssistMCP/releases/tag/3.1.0) · 2026-11-18 | 823 |
-| [GhidraGPT](https://github.com/weirdmachine64/GhidraGPT) | Ghidra AI 插件 | 将多种 LLM 直接集成到 Ghidra | 对话式函数解释、符号命名和 AI 辅助分析 | Integrate LLM models directly into Ghidra for AI-enhanced reverse engineering. | 否 · 2026-07-22 | [v1.4.0](https://github.com/weirdmachine64/GhidraGPT/releases/tag/v1.4.0) · 2026-07-22 | 853 |
-| [PyGhidra-MCP](https://github.com/clearbluejar/pyghidra-mcp) | CLI / MCP | 基于 PyGhidra 的命令行 MCP | 无头分析、GUI 共享状态、脚本化任务和自动化流水线 | Python Command-Line Ghidra MCP | 是 · 2026-11-24 | [v0.3.0](https://github.com/clearbluejar/pyghidra-mcp/releases/tag/v0.3.0) · 2026-11-02 | 473 |
-| [OGhidra](https://github.com/llnl/OGhidra) | Ghidra 插件 / Agent | Ghidra 内的本地或云端 LLM 分析 | 自然语言查询、自动重命名、知识图谱、恶意代码模式和多实例分析 | OGhidra bridges Large Language Models (LLMs) via Ollama with the Ghidra reverse engineering platform, enabling AI-driven binary analysis through natural language. Interact with Ghidra using conversational queries and automate complex reverse engineering workflows. | 是 · 2026-12-02 | 暂无 | 475 |
+| 项目 | 用途 | 更新 | Stars |
+| :--- | :--- | :--- | :---: |
+| **[Ghidra MCP Server](https://github.com/bethington/ghidra-mcp)**<br><sub>Ghidra 插件 / MCP</sub> | 在 Ghidra GUI 或无头模式中批量分析，查看 P-code 和调试数据 | <sub>2026-11-28</sub><br>[v7.1.0](https://github.com/bethington/ghidra-mcp/releases/tag/v7.1.0) | ![6,457 stars](https://img.shields.io/badge/%E2%98%85-6%2C457-f3c969?labelColor=30363d) |
+| **[auto-re-agent](https://github.com/Dryxio/reagent)**<br><sub>Agent / Ghidra 后端</sub> | 从反编译结果重建 C/C++ 函数，并用构建测试核对行为 | <sub>2026-09-09</sub><br>[v0.4.0](https://github.com/Dryxio/reagent/releases/tag/v0.4.0) | ![2,484 stars](https://img.shields.io/badge/%E2%98%85-2%2C484-f3c969?labelColor=30363d) |
+| **[reverse-engineering-assistant](https://github.com/cyberkaida/reverse-engineering-assistant)**<br><sub>Ghidra 插件 / MCP</sub> | 通过 MCP 查看 Ghidra 反编译结果、整理类型和注释 | <sub>2026-11-28</sub><br>[v7.3.2](https://github.com/cyberkaida/reverse-engineering-assistant/releases/tag/v7.3.2) | ![1,001 stars](https://img.shields.io/badge/%E2%98%85-1%2C001-f3c969?labelColor=30363d) |
+| **[GhidrAssistMCP](https://github.com/symgraph/GhidrAssistMCP)**<br><sub>Ghidra 原生扩展 / MCP</sub> | 在 Ghidra 进程内提供实时分析和 Agent 工具调用 | <sub>2026-11-23</sub><br>[3.1.0](https://github.com/symgraph/GhidrAssistMCP/releases/tag/3.1.0) | ![823 stars](https://img.shields.io/badge/%E2%98%85-823-f3c969?labelColor=30363d) |
+| **[GhidraGPT](https://github.com/weirdmachine64/GhidraGPT)**<br><sub>Ghidra AI 插件</sub> | 在 Ghidra 中与多种模型对话，解释函数和建议符号名 | <sub>2026-07-22</sub><br>[v1.4.0](https://github.com/weirdmachine64/GhidraGPT/releases/tag/v1.4.0) | ![853 stars](https://img.shields.io/badge/%E2%98%85-853-f3c969?labelColor=30363d) |
+| **[PyGhidra-MCP](https://github.com/clearbluejar/pyghidra-mcp)**<br><sub>CLI / MCP</sub> | 用 PyGhidra 编写无头分析脚本，也可共享 GUI 分析状态 | <sub>2026-11-24</sub><br>[v0.3.0](https://github.com/clearbluejar/pyghidra-mcp/releases/tag/v0.3.0) | ![473 stars](https://img.shields.io/badge/%E2%98%85-473-f3c969?labelColor=30363d) |
+| **[OGhidra](https://github.com/llnl/OGhidra)**<br><sub>Ghidra 插件 / Agent</sub> | 在 Ghidra 内用自然语言查询分析结果并构建知识图谱 | <sub>2026-12-02</sub> | ![475 stars](https://img.shields.io/badge/%E2%98%85-475-f3c969?labelColor=30363d) |
 
 ## 二进制与原生程序逆向
 
@@ -162,46 +184,46 @@ Awesome AI Reverse Engineering 收集 AI 辅助逆向工具，覆盖 JavaScript 
 
 ### radare2 生态
 
-| 项目 | 形态 | 核心定位 | 适用场景 | GitHub 简介 | 最近更新 | 最新 Release | Stars |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [Radare2 MCP Server](https://github.com/radareorg/radare2-mcp) | radare2 插件 / MCP | radare2 官方 Agent 接口 | CLI 与远程会话、无头分析、只读模式、沙箱和自动化流水线 | MCP stdio server for radare2 | 是 · 2026-11-26 | [1.9.0](https://github.com/radareorg/radare2-mcp/releases/tag/1.9.0) · 2026-10-15 | 394 |
-| [r2ai](https://github.com/radareorg/r2ai) | radare2 AI 插件 | 在 radare2 内使用本地或远程 LLM | 函数解释、自动命名、漏洞分析、反编译辅助和 ReAct 工作流 | LLM-based reversing for radare2 | 是 · 2026-12-02 | [1.5.4](https://github.com/radareorg/r2ai/releases/tag/1.5.4) · 2026-11-06 | 552 |
+| 项目 | 用途 | 更新 | Stars |
+| :--- | :--- | :--- | :---: |
+| **[Radare2 MCP Server](https://github.com/radareorg/radare2-mcp)**<br><sub>radare2 插件 / MCP</sub> | 把本地或远程 radare2 会话接入 Agent，支持无头和只读分析 | <sub>2026-11-26</sub><br>[1.9.0](https://github.com/radareorg/radare2-mcp/releases/tag/1.9.0) | ![394 stars](https://img.shields.io/badge/%E2%98%85-394-f3c969?labelColor=30363d) |
+| **[r2ai](https://github.com/radareorg/r2ai)**<br><sub>radare2 AI 插件</sub> | 在 radare2 中用本地或云端模型解释、命名和辅助反编译 | <sub>2026-12-02</sub><br>[1.5.4](https://github.com/radareorg/r2ai/releases/tag/1.5.4) | ![552 stars](https://img.shields.io/badge/%E2%98%85-552-f3c969?labelColor=30363d) |
 
 ### Python 逆向与反混淆
 
-| 项目 | 形态 | 核心定位 | 适用场景 | GitHub 简介 | 最近更新 | 最新 Release | Stars |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [de4py](https://github.com/Fadi002/de4py) | Python 反混淆工具 / AI | Python 代码反混淆与动态分析 | 常见混淆器、打包程序、行为监控和 Ollama 辅助去混淆 | The ultimate AI-powered toolkit for python reverse engineering | 是 · 2026-12-03 | [v3.3.2-stable](https://github.com/Fadi002/de4py/releases/tag/v3.3.2-stable) · 2026-08-12 | 1020 |
+| 项目 | 用途 | 更新 | Stars |
+| :--- | :--- | :--- | :---: |
+| **[de4py](https://github.com/Fadi002/de4py)**<br><sub>Python 反混淆工具 / AI</sub> | 分析混淆或打包后的 Python 程序，结合行为监控和 Ollama | <sub>2026-12-03</sub><br>[v3.3.2-stable](https://github.com/Fadi002/de4py/releases/tag/v3.3.2-stable) | ![1,020 stars](https://img.shields.io/badge/%E2%98%85-1%2C020-f3c969?labelColor=30363d) |
 
 ### .NET 与二进制对比
 
-| 项目 | 形态 | 核心定位 | 适用场景 | GitHub 简介 | 最近更新 | 最新 Release | Stars |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [DecompilerServer](https://github.com/pardeike/DecompilerServer) | MCP / Skill | .NET 多程序集反编译与版本比较 | 程序集检索、结构和方法差分、Unity 托管代码（需 .NET 10） | A powerful MCP (Model Context Protocol) server for decompiling and analyzing .NET assemblies, with specialized support for Unity's Assembly-CSharp.dll files. DecompilerServer provides comprehensive decompilation, search, and code analysis capabilities through a rich set of tools and APIs. | 是 · 2026-11-22 | [v1.5.0](https://github.com/pardeike/DecompilerServer/releases/tag/v1.5.0) · 2026-11-22 | 135 |
-| [ILSpy-Mcp](https://github.com/bivex/ILSpy-Mcp) | .NET 反编译器 / MCP | 基于 ILSpy 的托管程序集分析接口 | `.dll`、`.exe` 的类型检索、结构分析和方法级反编译 | 🔓 UNLEASH ILSpy'S POWER. Reverse-engineer DOTNET code at GOD SPEED. AI-assisted debugging that THINKS with you. Decompile ANYTHING. 🚀 | 否 · 2026-08-10 | [v1.0.3](https://github.com/bivex/ILSpy-Mcp/releases/tag/v1.0.3) · 2026-08-06 | 82 |
+| 项目 | 用途 | 更新 | Stars |
+| :--- | :--- | :--- | :---: |
+| **[DecompilerServer](https://github.com/pardeike/DecompilerServer)**<br><sub>MCP / Skill</sub> | 比较多个 .NET 程序集的结构与方法，覆盖 Unity 托管代码（需 .NET 10） | <sub>2026-11-22</sub><br>[v1.5.0](https://github.com/pardeike/DecompilerServer/releases/tag/v1.5.0) | ![135 stars](https://img.shields.io/badge/%E2%98%85-135-f3c969?labelColor=30363d) |
+| **[ILSpy-Mcp](https://github.com/bivex/ILSpy-Mcp)**<br><sub>.NET 反编译器 / MCP</sub> | 用 ILSpy 检索托管 `.dll` 和 `.exe` 的类型并反编译方法 | <sub>2026-08-10</sub><br>[v1.0.3](https://github.com/bivex/ILSpy-Mcp/releases/tag/v1.0.3) | ![82 stars](https://img.shields.io/badge/%E2%98%85-82-f3c969?labelColor=30363d) |
 
 ### 动态调试与内存分析
 
-| 项目 | 形态 | 核心定位 | 适用场景 | GitHub 简介 | 最近更新 | 最新 Release | Stars |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [Cheat Engine MCP Bridge](https://github.com/miscusi-peek/cheatengine-mcp-bridge) | Cheat Engine 桥接 / MCP | AI 驱动的进程内存分析 | 内存扫描、指针链、结构恢复、反汇编和特征码生成 | Connect your favorite AI agents directly to Cheat Engine via MCP. Automate reverse engineering, pointer scanning, and memory analysis using natural language. | 否 · 2026-08-14 | 暂无 | 1900 |
-| [x64dbg-mcp](https://github.com/SetsunaYukiOvO/x64dbg-mcp) | x64dbg 插件 / MCP | 通过 MCP 远程控制 x64dbg 与 x32dbg | 执行控制、断点、内存、寄存器、反汇编和动态调试自动化 | MCP server plugin for x64dbg debugger - enables AI agents and external tools to control debugging via JSON-RPC 2.0 over HTTP/SSE | 是 · 2026-10-28 | [v1.0.12](https://github.com/SetsunaYukiOvO/x64dbg-mcp/releases/tag/v1.0.12) · 2026-10-28 | 565 |
+| 项目 | 用途 | 更新 | Stars |
+| :--- | :--- | :--- | :---: |
+| **[Cheat Engine MCP Bridge](https://github.com/miscusi-peek/cheatengine-mcp-bridge)**<br><sub>Cheat Engine 桥接 / MCP</sub> | 通过 Cheat Engine 扫描进程内存、跟踪指针链并恢复结构 | <sub>2026-08-14</sub> | ![1,900 stars](https://img.shields.io/badge/%E2%98%85-1%2C900-f3c969?labelColor=30363d) |
+| **[x64dbg-mcp](https://github.com/SetsunaYukiOvO/x64dbg-mcp)**<br><sub>x64dbg 插件 / MCP</sub> | 在 x64dbg 或 x32dbg 中设置断点、查看寄存器和内存 | <sub>2026-10-28</sub><br>[v1.0.12](https://github.com/SetsunaYukiOvO/x64dbg-mcp/releases/tag/v1.0.12) | ![565 stars](https://img.shields.io/badge/%E2%98%85-565-f3c969?labelColor=30363d) |
 
 ### 其他逆向软件集成
 
-| 项目 | 形态 | 核心定位 | 适用场景 | GitHub 简介 | 最近更新 | 最新 Release | Stars |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [Rikugan](https://github.com/buzzer-re/Rikugan) | Agent / 插件 | 嵌入 IDA 和 Binary Ninja 的 AI Agent | 在逆向界面中进行连续对话式分析 | A reverse-engineering agent for IDA Pro and Binary Ninja | 是 · 2026-11-27 | [v2.0.0](https://github.com/buzzer-re/Rikugan/releases/tag/v2.0.0) · 2026-11-26 | 716 |
+| 项目 | 用途 | 更新 | Stars |
+| :--- | :--- | :--- | :---: |
+| **[Rikugan](https://github.com/buzzer-re/Rikugan)**<br><sub>Agent / 插件</sub> | 在 IDA 或 Binary Ninja 界面里连续对话分析 | <sub>2026-11-27</sub><br>[v2.0.0](https://github.com/buzzer-re/Rikugan/releases/tag/v2.0.0) | ![716 stars](https://img.shields.io/badge/%E2%98%85-716-f3c969?labelColor=30363d) |
 
 ## 通用 Agent、平台与知识库
 
-| 项目 | 形态 | 核心定位 | 适用场景 | GitHub 简介 | 最近更新 | 最新 Release | Stars |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [reverse-skill](https://github.com/zhaoxuya520/reverse-skill) | Skill / Router | 安全任务和工具链路由 | 多工具编排、CTF、安全研究和报告生成 | Reverse Engineering / Authorized Penetration Testing / Security Research Skill Router Pack AI-powered routing + On-demand toolchain bootstrapping + Self-evolving knowledge base Supports Claude Code, Kiro, Cursor, Cline, and other AI coding clients 逆向/渗透/安全技能路由包 - AI 自动路由 + 按需自举工具链 + 自动进化经验库 &#124; 支持 Claude Code / Kiro / Cursor / Cline 等代码 AI 客户端 | 是 · 2026-11-14 | [v1.0.1](https://github.com/zhaoxuya520/reverse-skill/releases/tag/v1.0.1) · 2026-08-08 | 45879 |
-| [HexGraph](https://github.com/branover/hexgraph) | 本地工作站 / Agent / MCP | 二进制与固件漏洞研究工作站 | 反编译、模糊测试、验证、证据图谱和研究记录 | Self-hosted, agentic vulnerability research for binaries & firmware: an AI agent decompiles, fuzzes, and verifies exploits inside a sandbox, recording every finding to a typed graph. BYOK, fully local. | 否 · 2026-08-15 | [hexgraph-v0.9.0](https://github.com/branover/hexgraph/releases/tag/hexgraph-v0.9.0) · 2026-07-07 | 22 |
-| [revula](https://github.com/president-xd/revula) | MCP 平台 | 通用逆向工程自动化后端 | 静态分析、动态调试、恶意软件和批量处理 | A fully functional and production-grade reverse engineering MCP Server | 否 · 2026-08-16 | 暂无 | 92 |
-| [REA](https://github.com/morluto/rea) | Agent / CLI / MCP / Skill | 跨应用与二进制的本地逆向调查平台 | 原生、JS/Electron、.NET、应用行为调查、结构化证据与跨版本比较 | Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools | 是 · 2026-12-07 | [rea-agents-7.0.0](https://github.com/morluto/rea/releases/tag/rea-agents-7.0.0) · 2026-11-30 | 491978 |
-| [Reversecore MCP](https://github.com/sjkim1127/Reversecore_MCP) | MCP 平台 | 多工具安全与逆向分析接口 | radare2、YARA、LIEF、CAPA、angr、Volatility 等工具的编排与报告 | A security-first MCP server that empowers AI agents to perform automated reverse engineering, malware analysis, forensics, vulnerability research, and SAST — powered by Radare2, YARA, LIEF, Capstone, and more. | 是 · 2026-11-20 | [v3.1.0](https://github.com/sjkim1127/Reversecore_MCP/releases/tag/v3.1.0) · 2026-11-11 | 227 |
+| 项目 | 用途 | 更新 | Stars |
+| :--- | :--- | :--- | :---: |
+| **[reverse-skill](https://github.com/zhaoxuya520/reverse-skill)**<br><sub>Skill / Router</sub> | 为授权安全研究挑选工具、串联分析步骤并生成报告 | <sub>2026-11-14</sub><br>[v1.0.1](https://github.com/zhaoxuya520/reverse-skill/releases/tag/v1.0.1) | ![45,879 stars](https://img.shields.io/badge/%E2%98%85-45%2C879-f3c969?labelColor=30363d) |
+| **[HexGraph](https://github.com/branover/hexgraph)**<br><sub>本地工作站 / Agent / MCP</sub> | 集中管理二进制和固件研究的反编译结果、验证证据和笔记 | <sub>2026-08-15</sub><br>[hexgraph-v0.9.0](https://github.com/branover/hexgraph/releases/tag/hexgraph-v0.9.0) | ![22 stars](https://img.shields.io/badge/%E2%98%85-22-f3c969?labelColor=30363d) |
+| **[revula](https://github.com/president-xd/revula)**<br><sub>MCP 平台</sub> | 在一个 MCP 后端编排静态分析、动态调试和批处理 | <sub>2026-08-16</sub> | ![92 stars](https://img.shields.io/badge/%E2%98%85-92-f3c969?labelColor=30363d) |
+| **[REA](https://github.com/morluto/rea)**<br><sub>Agent / CLI / MCP / Skill</sub> | 在本地调查原生、Electron 或 .NET 应用，保存证据并比较版本 | <sub>2026-12-07</sub><br>[rea-agents-7.0.0](https://github.com/morluto/rea/releases/tag/rea-agents-7.0.0) | ![491,978 stars](https://img.shields.io/badge/%E2%98%85-491%2C978-f3c969?labelColor=30363d) |
+| **[Reversecore MCP](https://github.com/sjkim1127/Reversecore_MCP)**<br><sub>MCP 平台</sub> | 串联 radare2、YARA、Volatility 等工具，汇总分析和取证结果 | <sub>2026-11-20</sub><br>[v3.1.0](https://github.com/sjkim1127/Reversecore_MCP/releases/tag/v3.1.0) | ![227 stars](https://img.shields.io/badge/%E2%98%85-227-f3c969?labelColor=30363d) |
 
 ## Android 与 iOS 安全分析
 
@@ -209,78 +231,78 @@ Awesome AI Reverse Engineering 收集 AI 辅助逆向工具，覆盖 JavaScript 
 
 ### Android 静态分析与反编译
 
-| 项目 | 形态 | 核心定位 | 适用场景 | GitHub 简介 | 最近更新 | 最新 Release | Stars |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [Android Reverse Engineering Skill](https://github.com/SimoneAvogadro/android-reverse-engineering-skill) | Skill | Android 静态分析与 API 提取 | APK、XAPK、JAR、AAR、Retrofit、OkHttp 和调用链分析 | Claude Code skill to support Android app's reverse engineering | 是 · 2026-10-11 | [v1.1.0](https://github.com/SimoneAvogadro/android-reverse-engineering-skill/releases/tag/v1.1.0) · 2026-04-27 | 8868 |
-| [jadx-headless-mcp](https://github.com/1013503897/jadx-headless-mcp) | JVM / MCP | 无 GUI 的 JADX 静态分析接口 | APK/DEX 分析、源码分页、交叉引用和资源检索 | Headless MCP server for Android APK static analysis, built directly on jadx-core. No JADX GUI required. | 是 · 2026-10-30 | [v0.8.0](https://github.com/1013503897/jadx-headless-mcp/releases/tag/v0.8.0) · 2026-10-19 | 199 |
-| [JADX-AI-MCP](https://github.com/zinja-coder/jadx-ai-mcp) | JADX 插件 / MCP | JADX 内实时 AI 分析 | APK 代码阅读、漏洞分析和上下文审查 | Plugin for JADX to integrate MCP server | 是 · 2026-12-01 | [v6.5.0](https://github.com/zinja-coder/jadx-ai-mcp/releases/tag/v6.5.0) · 2026-10-19 | 3093 |
-| [apktool-mcp-server](https://github.com/zinja-coder/apktool-mcp-server) | Apktool / MCP | 通过 AI 操作 Apktool 的解包与重建能力 | Manifest、资源和 Smali 分析，APK 解包、修改与重新构建 | A MCP Server for APK Tool (Part of Android Reverse Engineering MCP Suites) | 否 · 2026-07-02 | [V3.0.2](https://github.com/zinja-coder/apktool-mcp-server/releases/tag/V3.0.2) · 2026-07-02 | 719 |
-| [SOMCP](https://github.com/bilieebiliee1-design/SOMCP) | 原生 SO / MCP | Android 手机端 SO 逆向 MCP | ELF 结构分析、Rizin 反汇编、LIEF ELF 修复/重写、补丁会话、Cloudflare Tunnel 和 APK MCP 桥接 | SOMCP 是一个运行在 Android 手机上的本地 SO 逆向 MCP 服务器。它通过 Streamable HTTP 暴露 MCP 工具，让客户端可以在手机上完成 ELF 结构分析、Rizin 反汇编/分析、LIEF ELF 修复/重写、补丁会话、构建导出、Cloudflare Tunnel 暴露和可选 APK MCP 桥接 | 是 · 2026-11-30 | [v1.0.23](https://github.com/bilieebiliee1-design/SOMCP/releases/tag/v1.0.23) · 2026-11-01 | 229 |
+| 项目 | 用途 | 更新 | Stars |
+| :--- | :--- | :--- | :---: |
+| **[Android Reverse Engineering Skill](https://github.com/SimoneAvogadro/android-reverse-engineering-skill)**<br><sub>Skill</sub> | 从 Android 应用定位 Retrofit、OkHttp 接口和调用链 | <sub>2026-10-11</sub><br>[v1.1.0](https://github.com/SimoneAvogadro/android-reverse-engineering-skill/releases/tag/v1.1.0) | ![8,868 stars](https://img.shields.io/badge/%E2%98%85-8%2C868-f3c969?labelColor=30363d) |
+| **[jadx-headless-mcp](https://github.com/1013503897/jadx-headless-mcp)**<br><sub>JVM / MCP</sub> | 无 GUI 地读取 APK/DEX 源码、资源和交叉引用 | <sub>2026-10-30</sub><br>[v0.8.0](https://github.com/1013503897/jadx-headless-mcp/releases/tag/v0.8.0) | ![199 stars](https://img.shields.io/badge/%E2%98%85-199-f3c969?labelColor=30363d) |
+| **[JADX-AI-MCP](https://github.com/zinja-coder/jadx-ai-mcp)**<br><sub>JADX 插件 / MCP</sub> | 在 JADX 界面中结合上下文阅读和审查 APK 代码 | <sub>2026-12-01</sub><br>[v6.5.0](https://github.com/zinja-coder/jadx-ai-mcp/releases/tag/v6.5.0) | ![3,093 stars](https://img.shields.io/badge/%E2%98%85-3%2C093-f3c969?labelColor=30363d) |
+| **[apktool-mcp-server](https://github.com/zinja-coder/apktool-mcp-server)**<br><sub>Apktool / MCP</sub> | 通过 MCP 解包和重建 APK，检查清单、资源和 Smali | <sub>2026-07-02</sub><br>[V3.0.2](https://github.com/zinja-coder/apktool-mcp-server/releases/tag/V3.0.2) | ![719 stars](https://img.shields.io/badge/%E2%98%85-719-f3c969?labelColor=30363d) |
+| **[SOMCP](https://github.com/bilieebiliee1-design/SOMCP)**<br><sub>原生 SO / MCP</sub> | 在 Android 设备上分析原生 SO，查看 ELF 结构和反汇编 | <sub>2026-11-30</sub><br>[v1.0.23](https://github.com/bilieebiliee1-design/SOMCP/releases/tag/v1.0.23) | ![229 stars](https://img.shields.io/badge/%E2%98%85-229-f3c969?labelColor=30363d) |
 
 ### 动态插桩与设备控制
 
-| 项目 | 形态 | 核心定位 | 适用场景 | GitHub 简介 | 最近更新 | 最新 Release | Stars |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [FIRERPA](https://github.com/firerpa/lamda) | Android 平台 / MCP / Agent | Android 全栈设备控制与动态分析 | 多设备远程控制、UI/OCR 自动化、MITM、Frida、代理网络和长期任务 | Android Full-Stack Device Control Platform: WebRTC/H.264 remote desktop, UI/OCR/image-matching automation, one-click MITM, built-in Frida, proxy/VPN/frp/P2P networking, MCP/Agent, 160+ APIs, designed for multi-device clusters and engineered deployments. | 是 · 2026-12-06 | [v10.15](https://github.com/firerpa/lamda/releases/tag/v10.15) · 2026-12-06 | 8806 |
-| [frida-analykit](https://github.com/ZSA233/frida-analykit) | Frida 工具包 / MCP | 面向 Android Agent 的动态插桩接口 | Frida 版本管理、底层工具封装、Hook 和运行时分析 | Frida 工具包 - 主要面向安卓端逆向，解决frida环境版本管理和对Agent端常用底层工具方法封装，支持MCP。（目前主要由AI开发维护代码） | 否 · 2026-05-16 | [v2.1.4](https://github.com/ZSA233/frida-analykit/releases/tag/v2.1.4) · 2026-05-14 | 159 |
-| [iOS MCP](https://github.com/witchan/ios-mcp) | MCP | 越狱 iOS 设备控制 | 应用、文件、日志、HID 和辅助功能操作 | 让 Claude、Codex、Cursor 等 AI 助手看懂 iPhone 屏幕并直接操作手机的 iOS 自动化工具与 MCP Server，支持 UI 树获取、元素定位、截图与 OCR 识别、点击滑动、文字输入、应用管理和日志读取，适用于自动化测试与 iOS 逆向调试 | 是 · 2026-09-27 | [v1.2.8](https://github.com/witchan/ios-mcp/releases/tag/v1.2.8) · 2026-09-27 | 719 |
+| 项目 | 用途 | 更新 | Stars |
+| :--- | :--- | :--- | :---: |
+| **[FIRERPA](https://github.com/firerpa/lamda)**<br><sub>Android 平台 / MCP / Agent</sub> | 远程管理多台 Android 设备，结合 UI 自动化、流量观测和 Frida | <sub>2026-12-06</sub><br>[v10.15](https://github.com/firerpa/lamda/releases/tag/v10.15) | ![8,806 stars](https://img.shields.io/badge/%E2%98%85-8%2C806-f3c969?labelColor=30363d) |
+| **[frida-analykit](https://github.com/ZSA233/frida-analykit)**<br><sub>Frida 工具包 / MCP</sub> | 在 Android 上用 Frida 做运行时分析和 Hook，集中管理 Frida 版本 | <sub>2026-05-16</sub><br>[v2.1.4](https://github.com/ZSA233/frida-analykit/releases/tag/v2.1.4) | ![159 stars](https://img.shields.io/badge/%E2%98%85-159-f3c969?labelColor=30363d) |
+| **[iOS MCP](https://github.com/witchan/ios-mcp)**<br><sub>MCP</sub> | 管理越狱 iOS 设备上的应用、文件、日志和输入 | <sub>2026-09-27</sub><br>[v1.2.8](https://github.com/witchan/ios-mcp/releases/tag/v1.2.8) | ![719 stars](https://img.shields.io/badge/%E2%98%85-719-f3c969?labelColor=30363d) |
 
 ## 浏览器自动化与流量分析
 
 > 浏览器控制、反检测环境、代理抓包、协议分析和一体化逆向工作站。
 
-| 项目 | 形态 | 核心定位 | 适用场景 | GitHub 简介 | 最近更新 | 最新 Release | Stars |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer) | Agent / CLI | 将网站实际调用的端点生成类型化 API 客户端 | 浏览器流量捕获、接口发现、HAR 分析和 Python/JS/TS 客户端生成 | Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode. | 是 · 2026-11-29 | [v0.17.0](https://github.com/kalil0321/reverse-api-engineer/releases/tag/v0.17.0) · 2026-11-29 | 5261 |
-| [Camoufox MCP Server](https://github.com/whit3rabbit/camoufox-mcp) | MCP | 反检测和隐私浏览器自动化 | 指纹控制、代理、多会话隔离和真实浏览器环境 | 暂无简介 | 是 · 2026-11-23 | [v2.7.3](https://github.com/whit3rabbit/camoufox-mcp/releases/tag/v2.7.3) · 2026-11-23 | 60 |
-| [mitmproxy-mcp](https://github.com/snapspecter/mitmproxy-mcp) | mitmproxy / MCP | AI 驱动的 HTTP/HTTPS 流量操作 | 流量检索、拦截、修改、重放、认证识别和接口结构提取 | MCP Server that wraps mitmproxy and exposes it as a tool to any MCP client, allows your AI agents to inspect traffic, filter traffic, intercept & modify traffic, request reply, set global headers, and start/stop mitmproxy as needed. | 是 · 2026-11-06 | [v0.8.0](https://github.com/snapspecter/mitmproxy-mcp/releases/tag/v0.8.0) · 2026-11-06 | 142 |
-| [CipherBridge](https://github.com/CuriousLearnerDev/CipherBridge) | 桌面工作站 / AI Agent | AI 辅助的 APP/Web 加解密逆向与流量桥接 | 浏览器 Hook、小程序源码分析、加解密参数还原、Burp 双向加解密桥接和 mitmdump 插件生成 | 面向APP/Web 加解密逆向分析、渗透测试人员的可视化解密框架 | 是 · 2026-11-15 | [5.0](https://github.com/CuriousLearnerDev/CipherBridge/releases/tag/5.0) · 2026-08-22 | 475 |
-| [Anything Analyzer](https://github.com/Mouseww/anything-analyzer) | 桌面工作站 | 一体化协议和逆向分析 | 浏览器、代理、Hook、AI 和 MCP 集成 | 全能协议分析工具：浏览器抓包 + MITM 代理 + 指纹伪装 + AI 分析 + MCP Server 无缝对接 AI Agent/IDE &#124; All-in-one protocol analysis toolkit — built-in browser capture, MITM proxy, JS hooks, fingerprint spoofing, AI analysis & MCP server for agent integration | 是 · 2026-12-07 | [v3.7.1](https://github.com/Mouseww/anything-analyzer/releases/tag/v3.7.1) · 2026-11-10 | 3967 |
+| 项目 | 用途 | 更新 | Stars |
+| :--- | :--- | :--- | :---: |
+| **[reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer)**<br><sub>Agent / CLI</sub> | 从浏览器流量或 HAR 生成 Python、JS 或 TS API 客户端 | <sub>2026-11-29</sub><br>[v0.17.0](https://github.com/kalil0321/reverse-api-engineer/releases/tag/v0.17.0) | ![5,261 stars](https://img.shields.io/badge/%E2%98%85-5%2C261-f3c969?labelColor=30363d) |
+| **[Camoufox MCP Server](https://github.com/whit3rabbit/camoufox-mcp)**<br><sub>MCP</sub> | 自动化浏览器操作，按会话隔离环境并配置指纹与代理 | <sub>2026-11-23</sub><br>[v2.7.3](https://github.com/whit3rabbit/camoufox-mcp/releases/tag/v2.7.3) | ![60 stars](https://img.shields.io/badge/%E2%98%85-60-f3c969?labelColor=30363d) |
+| **[mitmproxy-mcp](https://github.com/snapspecter/mitmproxy-mcp)**<br><sub>mitmproxy / MCP</sub> | 通过 MCP 搜索、检查和重放 mitmproxy 中的 HTTP(S) 流量 | <sub>2026-11-06</sub><br>[v0.8.0](https://github.com/snapspecter/mitmproxy-mcp/releases/tag/v0.8.0) | ![142 stars](https://img.shields.io/badge/%E2%98%85-142-f3c969?labelColor=30363d) |
+| **[CipherBridge](https://github.com/CuriousLearnerDev/CipherBridge)**<br><sub>桌面工作站 / AI Agent</sub> | 把 App 或网页加密流量与 Burp 串联起来分析 | <sub>2026-11-15</sub><br>[5.0](https://github.com/CuriousLearnerDev/CipherBridge/releases/tag/5.0) | ![475 stars](https://img.shields.io/badge/%E2%98%85-475-f3c969?labelColor=30363d) |
+| **[Anything Analyzer](https://github.com/Mouseww/anything-analyzer)**<br><sub>桌面工作站</sub> | 在同一个桌面工作站使用浏览器、代理和 Hook 分析协议 | <sub>2026-12-07</sub><br>[v3.7.1](https://github.com/Mouseww/anything-analyzer/releases/tag/v3.7.1) | ![3,967 stars](https://img.shields.io/badge/%E2%98%85-3%2C967-f3c969?labelColor=30363d) |
 
 ## 基础逆向工具（非 AI）
 
 > 以下为反编译、调试、插桩、符号执行与流量分析的基础工具，不计入正式 AI 项目；相关 AI 接口见对应生态分类。
 
-| 项目 | 形态 | 核心定位 | 适用场景 | GitHub 简介 | 最近更新 | 最新 Release | Stars |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [Ghidra](https://github.com/NationalSecurityAgency/ghidra) | 反编译器 / 分析框架 | 跨平台原生二进制静态分析 | 反汇编、反编译、类型恢复、脚本与无头分析 | Ghidra is a software reverse engineering (SRE) framework | 是 · 2026-12-07 | [Ghidra_12.2_build](https://github.com/NationalSecurityAgency/ghidra/releases/tag/Ghidra_12.2_build) · 2026-10-22 | 102380 |
-| [jadx](https://github.com/skylot/jadx) | Android 反编译器 | DEX 到 Java 的代码还原 | APK/DEX 代码阅读、交叉引用、资源与 GUI/CLI 分析 | Dex to Java decompiler | 是 · 2026-12-05 | [v1.5.7](https://github.com/skylot/jadx/releases/tag/v1.5.7) · 2026-11-18 | 52221 |
-| [Apktool](https://github.com/iBotPeaches/Apktool) | APK 解包 / 重建工具 | Android 资源与 Smali 解码和重建 | Manifest、资源、Smali 检查与修改后的 APK 重建 | A tool for reverse engineering Android apk files | 是 · 2026-12-01 | [v3.0.3](https://github.com/iBotPeaches/Apktool/releases/tag/v3.0.3) · 2026-07-20 | 27487 |
-| [Frida](https://github.com/frida/frida) | 动态插桩工具包 | 跨平台运行时观测与 Hook | 应用运行时行为分析、函数追踪和自定义插桩脚本 | Main repo for hosting release binaries | 是 · 2026-12-04 | [17.31.0](https://github.com/frida/frida/releases/tag/17.31.0) · 2026-12-05 | 23183 |
-| [ILSpy](https://github.com/icsharpcode/ILSpy) | .NET 反编译器 | 托管程序集浏览与 C# 反编译 | 类型和方法检索、元数据检查、源码导出与 CLI 分析 | .NET Decompiler with support for PDB generation, ReadyToRun, Metadata (&more) - cross-platform! | 是 · 2026-12-06 | [v11.2](https://github.com/icsharpcode/ILSpy/releases/tag/v11.2) · 2026-10-27 | 27289 |
-| [radare2](https://github.com/radareorg/radare2) | CLI / 分析框架 | 终端中的跨平台二进制分析 | 反汇编、反编译、调试、脚本和自动化分析 | UNIX-like reverse engineering framework and command-line toolset | 是 · 2026-12-07 | [6.2.6](https://github.com/radareorg/radare2/releases/tag/6.2.6) · 2026-11-05 | 25592 |
-| [x64dbg](https://github.com/x64dbg/x64dbg) | Windows 调试器 | Windows 用户态动态调试 | x64/x86 程序的断点、寄存器、内存和执行追踪 | An open-source user mode debugger for Windows. Optimized for reverse engineering and malware analysis. | 是 · 2026-12-05 | [2026.05.27](https://github.com/x64dbg/x64dbg/releases/tag/2026.05.27) · 2026-05-27 | 50511 |
-| [angr](https://github.com/angr/angr) | 二进制分析 / 符号执行框架 | 程序状态与路径约束分析 | 控制流恢复、符号执行、路径探索和约束求解 | A powerful and user-friendly binary analysis platform! | 是 · 2026-12-07 | 暂无 | 9470 |
-| [mitmproxy](https://github.com/mitmproxy/mitmproxy) | HTTP/HTTPS 代理 | 可交互和脚本化的流量分析 | 请求与响应检查、修改、重放和 Python 插件 | An interactive TLS-capable intercepting HTTP proxy for penetration testers and software developers. | 是 · 2026-12-05 | [v12.3.1](https://github.com/mitmproxy/mitmproxy/releases/tag/v12.3.1) · 2026-10-25 | 47371 |
-| [Rizin](https://github.com/rizinorg/rizin) | CLI / 分析框架 | 基于 radare2 分支发展的二进制分析框架 | 反汇编、分析、调试和脚本化工具集成 | UNIX-like reverse engineering framework and command-line toolset. | 是 · 2026-12-05 | [v0.9.1](https://github.com/rizinorg/rizin/releases/tag/v0.9.1) · 2026-06-29 | 4288 |
-| [wxapkg](https://github.com/wux1an/wxapkg) | 桌面工具 | 微信小程序包解密与解包 | `.wxapkg` 扫描、解密、解包和源码结构还原 | 跨平台微信小程序反编译 GUI 工具，.wxapkg 文件扫描 + 解密 + 解包工具 | 否 · 2026-04-28 | [v2.0.0](https://github.com/wux1an/wxapkg/releases/tag/v2.0.0) · 2026-04-16 | 4456 |
-| [zhong-wechat-wmpf-debugger](https://github.com/netz888/zhong-wechat-wmpf-debugger) | 调试工具 | Windows 微信小程序 F12 调试入口 | WMPF 版本检测、CDP/DevTools 桥接和新旧运行时调试 | WeChatOpenDevTool 微信小程序强制开启开发者工具 | 否 · 2026-07-18 | [v1.3.0](https://github.com/netz888/zhong-wechat-wmpf-debugger/releases/tag/v1.3.0) · 2026-07-18 | 133 |
+| 项目 | 用途 | 更新 | Stars |
+| :--- | :--- | :--- | :---: |
+| **[Ghidra](https://github.com/NationalSecurityAgency/ghidra)**<br><sub>反编译器 / 分析框架</sub> | 跨平台反编译原生二进制、恢复类型并运行无头脚本 | <sub>2026-12-07</sub><br>[Ghidra_12.2_build](https://github.com/NationalSecurityAgency/ghidra/releases/tag/Ghidra_12.2_build) | ![102,380 stars](https://img.shields.io/badge/%E2%98%85-102%2C380-f3c969?labelColor=30363d) |
+| **[jadx](https://github.com/skylot/jadx)**<br><sub>Android 反编译器</sub> | 把 APK/DEX 转成 Java 代码，查看交叉引用和资源 | <sub>2026-12-05</sub><br>[v1.5.7](https://github.com/skylot/jadx/releases/tag/v1.5.7) | ![52,221 stars](https://img.shields.io/badge/%E2%98%85-52%2C221-f3c969?labelColor=30363d) |
+| **[Apktool](https://github.com/iBotPeaches/Apktool)**<br><sub>APK 解包 / 重建工具</sub> | 解包 APK 的资源与 Smali，检查或修改后重建 | <sub>2026-12-01</sub><br>[v3.0.3](https://github.com/iBotPeaches/Apktool/releases/tag/v3.0.3) | ![27,487 stars](https://img.shields.io/badge/%E2%98%85-27%2C487-f3c969?labelColor=30363d) |
+| **[Frida](https://github.com/frida/frida)**<br><sub>动态插桩工具包</sub> | 在运行时观测应用行为、追踪函数并执行自定义插桩脚本 | <sub>2026-12-04</sub><br>[17.31.0](https://github.com/frida/frida/releases/tag/17.31.0) | ![23,183 stars](https://img.shields.io/badge/%E2%98%85-23%2C183-f3c969?labelColor=30363d) |
+| **[ILSpy](https://github.com/icsharpcode/ILSpy)**<br><sub>.NET 反编译器</sub> | 浏览 .NET 程序集的类型与元数据，将方法反编译为 C# | <sub>2026-12-06</sub><br>[v11.2](https://github.com/icsharpcode/ILSpy/releases/tag/v11.2) | ![27,289 stars](https://img.shields.io/badge/%E2%98%85-27%2C289-f3c969?labelColor=30363d) |
+| **[radare2](https://github.com/radareorg/radare2)**<br><sub>CLI / 分析框架</sub> | 在终端里反汇编、调试和脚本化分析二进制 | <sub>2026-12-07</sub><br>[6.2.6](https://github.com/radareorg/radare2/releases/tag/6.2.6) | ![25,592 stars](https://img.shields.io/badge/%E2%98%85-25%2C592-f3c969?labelColor=30363d) |
+| **[x64dbg](https://github.com/x64dbg/x64dbg)**<br><sub>Windows 调试器</sub> | 调试 Windows x64/x86 用户态程序，查看断点、寄存器和内存 | <sub>2026-12-05</sub><br>[2026.05.27](https://github.com/x64dbg/x64dbg/releases/tag/2026.05.27) | ![50,511 stars](https://img.shields.io/badge/%E2%98%85-50%2C511-f3c969?labelColor=30363d) |
+| **[angr](https://github.com/angr/angr)**<br><sub>二进制分析 / 符号执行框架</sub> | 恢复二进制控制流，用符号执行探索路径和求解约束 | <sub>2026-12-07</sub> | ![9,470 stars](https://img.shields.io/badge/%E2%98%85-9%2C470-f3c969?labelColor=30363d) |
+| **[mitmproxy](https://github.com/mitmproxy/mitmproxy)**<br><sub>HTTP/HTTPS 代理</sub> | 交互式检查或重放 HTTP(S) 请求，用 Python 脚本扩展 | <sub>2026-12-05</sub><br>[v12.3.1](https://github.com/mitmproxy/mitmproxy/releases/tag/v12.3.1) | ![47,371 stars](https://img.shields.io/badge/%E2%98%85-47%2C371-f3c969?labelColor=30363d) |
+| **[Rizin](https://github.com/rizinorg/rizin)**<br><sub>CLI / 分析框架</sub> | 用源于 radare2 的命令行框架反汇编、调试和集成分析脚本 | <sub>2026-12-05</sub><br>[v0.9.1](https://github.com/rizinorg/rizin/releases/tag/v0.9.1) | ![4,288 stars](https://img.shields.io/badge/%E2%98%85-4%2C288-f3c969?labelColor=30363d) |
+| **[wxapkg](https://github.com/wux1an/wxapkg)**<br><sub>桌面工具</sub> | 扫描、解密和解包微信小程序的 `.wxapkg` 文件 | <sub>2026-04-28</sub><br>[v2.0.0](https://github.com/wux1an/wxapkg/releases/tag/v2.0.0) | ![4,456 stars](https://img.shields.io/badge/%E2%98%85-4%2C456-f3c969?labelColor=30363d) |
+| **[zhong-wechat-wmpf-debugger](https://github.com/netz888/zhong-wechat-wmpf-debugger)**<br><sub>调试工具</sub> | 在 Windows 上为微信小程序启用 F12 调试并连接 DevTools | <sub>2026-07-18</sub><br>[v1.3.0](https://github.com/netz888/zhong-wechat-wmpf-debugger/releases/tag/v1.3.0) | ![133 stars](https://img.shields.io/badge/%E2%98%85-133-f3c969?labelColor=30363d) |
 
 ## 观察中项目
 
 > 以下项目与清单主题高度相关，但仍需观察维护持续性、成熟度、使用边界或与现有项目的重叠程度。列入观察区不代表不推荐试用。
 
-| 项目 | 形态 | 核心定位 | 适用场景 | GitHub 简介 | 最近更新 | 最新 Release | Stars |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [ReArk](https://github.com/lkimuk/ReArk) | 桌面工作站 / Agent | HarmonyOS 与移动应用分析工作台 | HAP/APP/ABC、APK/AAB、IPA、原生文件与 HDC/ADB 设备分析 | An intelligent reverse engineering and AI-assisted analysis tool for HarmonyOS NEXT (HAP/APP/ABC), Android (APK/AAB), iOS (IPA), and native PE/ELF/Mach-O binaries. | 是 · 2026-10-28 | [v1.2.0](https://github.com/lkimuk/ReArk/releases/tag/v1.2.0) · 2026-10-26 | 1029 |
-| [DexDec](https://github.com/asLody/dexdec) | 反编译器 / MCP / 桌面工作站 | Rust 实现的 Android 反编译与 AI 接口 | APK/DEX、Java/Kotlin 输出、按需源码与 GUI 上下文共享 | Fast, accurate Android decompilation for humans and AI agents. | 否 · 2026-08-25 | [v1.0.2](https://github.com/asLody/dexdec/releases/tag/v1.0.2) · 2026-08-21 | 141 |
-| [IDAssist](https://github.com/symgraph/IDAssist) | IDA AI 插件 / MCP 客户端 | IDA 内的 Agent 与语义检索 | 多模型、ReAct、语义图谱、RAG 和外部 MCP 工具 | AI-Powered Reverse Engineering Plugin for IDA Pro | 是 · 2026-12-04 | [2.4.0](https://github.com/symgraph/IDAssist/releases/tag/2.4.0) · 2026-09-14 | 918 |
-| [Cerberus RE](https://github.com/OwenPawl/cerberus-re-skill) | Skill / CLI / MCP | Apple 二进制静态与动态证据关联 | Mach-O/ObjC/Swift/XPC、Ghidra、LLDB 和 Frida（运行时工作流需 macOS） | cerberus-re is a local Apple-focused reverse-engineering workbench for building a repeatable three-headed static/dynamic/instrumentation loop around Ghidra, LLDB, and Frida. | 否 · 2026-08-30 | 暂无 | 224 |
-| [leanrea](https://github.com/aicodeking/leanrea) | Skill | 直接调用本地 CLI 的轻量逆向方法 | Electron/JS、原生二进制、托管程序集和文件格式初查 | One 8 KB skill that replaces REA (Reverse Engineer Anything): plain CLI tools, no MCP. Benchmarked: 38% faster, 35% cheaper. | 是 · 2026-10-17 | 暂无 | 5399 |
-| [Seep-Reverse-Lab](https://github.com/angusdevgo/Seep-Reverse-Lab) | 工作站 / MCP / Skill | 多工具逆向工作台与授权边界审计 | Android、原生程序、CTF、工具编排和调查记录 | Agent-Native multi-platform reverse engineering and CWE-602 client-side authorization audit workbench. | 是 · 2026-11-30 | [v1.15.0](https://github.com/angusdevgo/Seep-Reverse-Lab/releases/tag/v1.15.0) · 2026-11-09 | 2648 |
-| [WinDbg MCP（第三方）](https://github.com/memoryforensics1/windbg-mcp) | WinDbg / MCP | Windows 内核与用户态调试接口 | DbgEng、KDNET、TTD、Frida、远程调试和虚拟机控制 | C# MCP server for kernel & user-mode Windows debugging — DbgEng COM, KDNET, Frida, dbgsrv, TTD, and integrated VM control. 29 tools for LLM agents. | 是 · 2026-10-07 | 暂无 | 47 |
-| [GhidraMCP](https://github.com/LaurieWired/GhidraMCP) | Ghidra 插件 / MCP | Ghidra 与 AI 客户端连接 | 反编译、函数分析和符号整理 | MCP Server for Ghidra | 是 · 2026-10-10 | [2.0](https://github.com/LaurieWired/GhidraMCP/releases/tag/2.0) · 2026-10-10 | 12196 |
-| [VortexDBG](https://github.com/carlosadrianosj/VortexDBG) | Android 模拟器 / MCP | 设备外联合模拟原生库与 DEX/Java | ARM `.so`、Dalvik/Java、JNI、断点、内存、寄存器和调用追踪 | Emulate Android native libraries and DEX/Java classes together, off-device, and drive them with AI through MCP. A production-grade Kotlin engine for Android reverse engineering: native .so emulation (Unicorn2, Dynarmic), Dalvik/DEX and JNI, off-device automation. 安卓逆向工程引擎：在同一处同时模拟原生库与 DEX/Java 类，脱机运行，并通过 MCP 用 AI 驱动。Kotlin 打造，面向生产。 | 否 · 2026-07-16 | 暂无 | 14 |
-| [droidsaw](https://github.com/droidsaw/droidsaw) | Android 反编译器 / MCP | DEX、Hermes 与 React Native 跨层分析 | DEX→Java、Hermes→JavaScript、跨 JS/Java 桥污点分析、SBOM 和审计 | Pure-Rust Android decompiler and security-audit suite. DEX → Java, Hermes → JavaScript. Cross-layer taint across the React Native bridge. CycloneDX SBOM + OpenVEX. CLI and MCP. Bytecode is not a security layer. | 否 · 2026-06-11 | 暂无 | 41 |
-| [Charles MCP Server](https://github.com/heizaheiza/Charles-mcp) | MCP | Charles Proxy AI 接入 | 实时流量、历史 Session 和请求分析 | Charles Proxy MCP server for AI agents with live capture, structured traffic analysis, and agent-friendly tool contracts | 否 · 2026-06-23 | [v3.0.3](https://github.com/heizaheiza/Charles-mcp/releases/tag/v3.0.3) · 2026-04-21 | 335 |
-| [Diaphora MCP](https://github.com/xTeardx/diaphora-mcp) | IDA / Diaphora / MCP | 自动化二进制差分 | IDA 数据库导出、函数匹配、调用图变化、安全变更排序和补丁报告 | MCP server for automated binary diffing. | 是 · 2026-10-12 | [v1.1.0](https://github.com/xTeardx/diaphora-mcp/releases/tag/v1.1.0) · 2026-10-12 | 20 |
-| [Reverify](https://github.com/2akouwu/reverify) | MCP / CLI / 验证层 | AI 二进制逆向结论的确定性验证 | 字节、指令、二进制结构、行为等价、表达式证明和跨会话证据账本 | Stop your AI from making things up — it proposes, deterministic tools decide, every claim checked against ground truth with evidence. Grounded facts and context survive resets. Reverse engineering is the proving ground. MCP server + CLI. | 否 · 2026-09-07 | [v0.11.0](https://github.com/2akouwu/reverify/releases/tag/v0.11.0) · 2026-09-04 | 1365 |
-| [usb-rea](https://github.com/emirmrkaljevic/usb-rea) | MCP / CLI | 从 USB 抓包推断设备协议并生成驱动 | 只有 Windows 厂商软件的 USB 设备（机箱屏幕、RGB、水冷、鼠标）的互操作性逆向：usbmon/USBPcap 抓包、带标签的操作、协议报告与 pyusb 驱动 | Reverse Engineer any USB gadget: capture vendor-app traffic, infer the protocol with evidence, generate an open Python/libusb driver. CLI + MCP server. | 是 · 2026-12-05 | [v0.7.19](https://github.com/emirmrkaljevic/usb-rea/releases/tag/v0.7.19) · 2026-12-05 | 569 |
-| [Binfera](https://github.com/Karib0u/binfera) | 桌面工作站 / Web / CLI / MCP | 本地反编译与恶意软件能力识别 | 在浏览器或桌面分析 PE、ELF 和 Mach-O，查看 capa 规则命中与二进制版本差异 | Drop any binary, get decompiled C, ATT&CK capabilities, code-origin attribution, and binary diffs in seconds, 100% locally in your browser or desktop, zero upload. | 是 · 2026-12-06 | [v1.2.0](https://github.com/Karib0u/binfera/releases/tag/v1.2.0) · 2026-12-01 | 27 |
-| [borer](https://github.com/imjustprism/borer) | 桌面工作站 / CLI / MCP | 自研 Rust 二进制分析引擎 | 多架构反汇编、反编译与函数级模拟，MCP 接口仍在迭代 | Blazing fast, Rust-based reverse engineering tool built for humans and AI. Next-generation binary analysis in pure Rust: desktop app, CLI and MCP server. | 是 · 2026-11-27 | [v0.3.2](https://github.com/imjustprism/borer/releases/tag/v0.3.2) · 2026-11-27 | 38 |
-| [ReverseAI](https://github.com/dagoSte/reverseai) | CLI / MCP | 隔离容器中的静态分析与字节级证据核验 | 在离线容器中检查本地原生程序、APK 或 JS 包，将可核验的发现定位到文件字节 | Static reverse engineering of untrusted files with verifiable, byte-anchored evidence. Open tools (Ghidra, JADX, LIEF, YARA-X, Babel) in locked offline containers, from the command line or from AI agents over MCP. | 是 · 2026-11-11 | [v0.9.0](https://github.com/dagoSte/reverseai/releases/tag/v0.9.0) · 2026-11-03 | 19 |
-| [Marrow](https://github.com/utabk/marrow) | 桌面工作站 / MCP 客户端 | REA 的第三方桌面界面 | 浏览反汇编、伪代码和函数图，与 AI 客户端共享分析会话，发布文档使用单独安装的 REA 6.8 | Marrow (formerly REA Studio) is a desktop GUI for REA, the reverse engineering MCP: a classic code browser (listing, decompiler, function graph) and all 229 REA tools in one app for macOS, Windows and Linux, with your AI agent in the same session. | 是 · 2026-11-04 | [v0.1.2](https://github.com/utabk/marrow/releases/tag/v0.1.2) · 2026-11-04 | 16 |
-| [Traceglass](https://github.com/arhanali003/traceglass) | Skill | 软件行为追踪与版本对比 | 追踪功能入口和输出、比较两版构建、生成带源码位置和待验证问题的报告（Beta） | Evidence-first reverse-engineering skills for Codex, Claude Code, and Antigravity. Trace features, compare releases, and explain software behavior. | 是 · 2026-11-06 | [v0.2.0b1](https://github.com/arhanali003/traceglass/releases/tag/v0.2.0b1) · 2026-11-06 | 5 |
+| 项目 | 用途 | 更新 | Stars |
+| :--- | :--- | :--- | :---: |
+| **[ReArk](https://github.com/lkimuk/ReArk)**<br><sub>桌面工作站 / Agent</sub> | 在桌面检查 HarmonyOS、Android 和 iOS 软件包及设备 | <sub>2026-10-28</sub><br>[v1.2.0](https://github.com/lkimuk/ReArk/releases/tag/v1.2.0) | ![1,029 stars](https://img.shields.io/badge/%E2%98%85-1%2C029-f3c969?labelColor=30363d) |
+| **[DexDec](https://github.com/asLody/dexdec)**<br><sub>反编译器 / MCP / 桌面工作站</sub> | 按需反编译 APK/DEX 为 Java 或 Kotlin，并向 AI 共享界面上下文 | <sub>2026-08-25</sub><br>[v1.0.2](https://github.com/asLody/dexdec/releases/tag/v1.0.2) | ![141 stars](https://img.shields.io/badge/%E2%98%85-141-f3c969?labelColor=30363d) |
+| **[IDAssist](https://github.com/symgraph/IDAssist)**<br><sub>IDA AI 插件 / MCP 客户端</sub> | 在 IDA 中用语义检索查找相关内容，并接入 AI Agent | <sub>2026-12-04</sub><br>[2.4.0](https://github.com/symgraph/IDAssist/releases/tag/2.4.0) | ![918 stars](https://img.shields.io/badge/%E2%98%85-918-f3c969?labelColor=30363d) |
+| **[Cerberus RE](https://github.com/OwenPawl/cerberus-re-skill)**<br><sub>Skill / CLI / MCP</sub> | 关联 Apple 二进制的静态与运行时证据（动态分析需 macOS） | <sub>2026-08-30</sub> | ![224 stars](https://img.shields.io/badge/%E2%98%85-224-f3c969?labelColor=30363d) |
+| **[leanrea](https://github.com/aicodeking/leanrea)**<br><sub>Skill</sub> | 直接用本地 CLI 初查 Electron、原生或 .NET 程序 | <sub>2026-10-17</sub> | ![5,399 stars](https://img.shields.io/badge/%E2%98%85-5%2C399-f3c969?labelColor=30363d) |
+| **[Seep-Reverse-Lab](https://github.com/angusdevgo/Seep-Reverse-Lab)**<br><sub>工作站 / MCP / Skill</sub> | 统一管理 Android 和原生程序分析工具，记录调查与授权范围 | <sub>2026-11-30</sub><br>[v1.15.0](https://github.com/angusdevgo/Seep-Reverse-Lab/releases/tag/v1.15.0) | ![2,648 stars](https://img.shields.io/badge/%E2%98%85-2%2C648-f3c969?labelColor=30363d) |
+| **[WinDbg MCP（第三方）](https://github.com/memoryforensics1/windbg-mcp)**<br><sub>WinDbg / MCP</sub> | 通过 MCP 接入 WinDbg 内核与用户态调试，覆盖 DbgEng 和 TTD | <sub>2026-10-07</sub> | ![47 stars](https://img.shields.io/badge/%E2%98%85-47-f3c969?labelColor=30363d) |
+| **[GhidraMCP](https://github.com/LaurieWired/GhidraMCP)**<br><sub>Ghidra 插件 / MCP</sub> | 把 Ghidra 的反编译结果和函数信息提供给 AI 客户端 | <sub>2026-10-10</sub><br>[2.0](https://github.com/LaurieWired/GhidraMCP/releases/tag/2.0) | ![12,196 stars](https://img.shields.io/badge/%E2%98%85-12%2C196-f3c969?labelColor=30363d) |
+| **[VortexDBG](https://github.com/carlosadrianosj/VortexDBG)**<br><sub>Android 模拟器 / MCP</sub> | 脱离设备联合模拟 Android 原生库与 DEX/Java，查看 JNI 调用 | <sub>2026-07-16</sub> | ![14 stars](https://img.shields.io/badge/%E2%98%85-14-f3c969?labelColor=30363d) |
+| **[droidsaw](https://github.com/droidsaw/droidsaw)**<br><sub>Android 反编译器 / MCP</sub> | 跨 DEX、Hermes 和 React Native 的 JS/Java 桥检查代码 | <sub>2026-06-11</sub> | ![41 stars](https://img.shields.io/badge/%E2%98%85-41-f3c969?labelColor=30363d) |
+| **[Charles MCP Server](https://github.com/heizaheiza/Charles-mcp)**<br><sub>MCP</sub> | 通过 AI 客户端查询 Charles 实时流量和历史会话 | <sub>2026-06-23</sub><br>[v3.0.3](https://github.com/heizaheiza/Charles-mcp/releases/tag/v3.0.3) | ![335 stars](https://img.shields.io/badge/%E2%98%85-335-f3c969?labelColor=30363d) |
+| **[Diaphora MCP](https://github.com/xTeardx/diaphora-mcp)**<br><sub>IDA / Diaphora / MCP</sub> | 比较 IDA 数据库，匹配函数并查看调用图变化 | <sub>2026-10-12</sub><br>[v1.1.0](https://github.com/xTeardx/diaphora-mcp/releases/tag/v1.1.0) | ![20 stars](https://img.shields.io/badge/%E2%98%85-20-f3c969?labelColor=30363d) |
+| **[Reverify](https://github.com/2akouwu/reverify)**<br><sub>MCP / CLI / 验证层</sub> | 用字节、指令和行为证据复核 AI 的二进制分析结论 | <sub>2026-09-07</sub><br>[v0.11.0](https://github.com/2akouwu/reverify/releases/tag/v0.11.0) | ![1,365 stars](https://img.shields.io/badge/%E2%98%85-1%2C365-f3c969?labelColor=30363d) |
+| **[usb-rea](https://github.com/emirmrkaljevic/usb-rea)**<br><sub>MCP / CLI</sub> | 从 USB 抓包推断设备协议，为仅有 Windows 厂商软件的设备生成驱动 | <sub>2026-12-05</sub><br>[v0.7.19](https://github.com/emirmrkaljevic/usb-rea/releases/tag/v0.7.19) | ![569 stars](https://img.shields.io/badge/%E2%98%85-569-f3c969?labelColor=30363d) |
+| **[Binfera](https://github.com/Karib0u/binfera)**<br><sub>桌面工作站 / Web / CLI / MCP</sub> | 在本地分析 PE、ELF 或 Mach-O，查看 capa 规则命中和版本差异 | <sub>2026-12-06</sub><br>[v1.2.0](https://github.com/Karib0u/binfera/releases/tag/v1.2.0) | ![27 stars](https://img.shields.io/badge/%E2%98%85-27-f3c969?labelColor=30363d) |
+| **[borer](https://github.com/imjustprism/borer)**<br><sub>桌面工作站 / CLI / MCP</sub> | 用 Rust 分析引擎反编译和模拟多架构函数（MCP 接口仍在迭代） | <sub>2026-11-27</sub><br>[v0.3.2](https://github.com/imjustprism/borer/releases/tag/v0.3.2) | ![38 stars](https://img.shields.io/badge/%E2%98%85-38-f3c969?labelColor=30363d) |
+| **[ReverseAI](https://github.com/dagoSte/reverseai)**<br><sub>CLI / MCP</sub> | 在离线容器中检查原生程序、APK 或 JS 包，并将结论定位到文件字节 | <sub>2026-11-11</sub><br>[v0.9.0](https://github.com/dagoSte/reverseai/releases/tag/v0.9.0) | ![19 stars](https://img.shields.io/badge/%E2%98%85-19-f3c969?labelColor=30363d) |
+| **[Marrow](https://github.com/utabk/marrow)**<br><sub>桌面工作站 / MCP 客户端</sub> | 在桌面查看 REA 的伪代码和函数图，并与 AI 共享会话（文档使用独立安装的 REA 6.8） | <sub>2026-11-04</sub><br>[v0.1.2](https://github.com/utabk/marrow/releases/tag/v0.1.2) | ![16 stars](https://img.shields.io/badge/%E2%98%85-16-f3c969?labelColor=30363d) |
+| **[Traceglass](https://github.com/arhanali003/traceglass)**<br><sub>Skill</sub> | 追踪功能入口和输出，比较两版构建并标注源码位置（Beta） | <sub>2026-11-06</sub><br>[v0.2.0b1](https://github.com/arhanali003/traceglass/releases/tag/v0.2.0b1) | ![5 stars](https://img.shields.io/badge/%E2%98%85-5-f3c969?labelColor=30363d) |
 
 ## 相关资源与验证案例
 
@@ -347,10 +369,10 @@ Awesome AI Reverse Engineering 收集 AI 辅助逆向工具，覆盖 JavaScript 
 * 提供浏览器、设备或抓包工具的 AI 接口；
 * 提供完整的逆向 Agent 或工作站。
 
-提交时请包含：
+提交时请提供项目链接、形态和一句具体用途。更新和 Stars 两列可留空，定时任务会填入最近提交日期、最新版本和 Star 数。
 
 ```markdown
-| [项目名称](项目地址) | 项目形态 | 一句话核心定位 | 主要适用场景 |
+| **[项目名称](GitHub 仓库地址)**<br><sub>项目形态</sub> | 一句话说明它适合做什么 | | |
 ```
 
 可补充说明：

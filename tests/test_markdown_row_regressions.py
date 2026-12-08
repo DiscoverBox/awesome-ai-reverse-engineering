@@ -11,7 +11,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from scripts.update_readme_metadata import (
-    EN_LOCALE, ZH_LOCALE, RepositoryMetadata, main, parse_markdown_row,
+    EN_LOCALE, ZH_LOCALE, RepositoryMetadata, RepositoryStatus, main, parse_markdown_row,
     render_markdown_row, repositories_in_managed_tables, update_readme,
 )
 
@@ -75,6 +75,94 @@ class MarkdownRowRegressionTests(unittest.TestCase):
                         if width > 4 and mode == "release_failure":
                             self.assertIn(r"Old\|release", first)
 
+    def test_compact_table_retains_metadata_on_fetch_failure(self):
+        release = "[v1.0](https://github.com/example/tool/releases/tag/v1.0)"
+        project = "**[Tool](https://github.com/example/tool)**<br><sub>MCP</sub>"
+        purpose = r"Analyze \| debug"
+        for locale in (ZH_LOCALE, EN_LOCALE):
+            with self.subTest(locale=locale.compact_headers[0]):
+                original = "\n".join((
+                    render_markdown_row(locale.compact_headers),
+                    "| --- | --- | --- | :---: |",
+                    render_markdown_row([project, purpose, f"2026-09-01<br>{release}", "10"]),
+                ))
+                stale, _, _ = update_readme(original, {}, today=TODAY)
+                self.assertEqual(stale.splitlines()[1], "| :--- | :--- | :--- | :---: |")
+                stale_cells = parse_markdown_row(stale.splitlines()[-1])
+                self.assertEqual(stale_cells[:3], [project, purpose, f"⚠️ 2026-09-01<br>{release}"])
+                self.assertTrue(stale_cells[3].startswith("![10 stars]("))
+                self.assertEqual(update_readme(stale, {}, today=TODAY)[0], stale)
+
+                partial = {("example", "tool"): replace(METADATA, release_fetch_failed=True)}
+                refreshed, _, _ = update_readme(stale, partial, today=TODAY)
+                refreshed_cells = parse_markdown_row(refreshed.splitlines()[-1])
+                self.assertEqual(refreshed_cells[:3], [project, purpose, f"<sub>2026-10-10</sub><br>{release}"])
+                self.assertTrue(refreshed_cells[3].startswith("![42 stars]("))
+                self.assertEqual(update_readme(refreshed, partial, today=TODAY)[0], refreshed)
+
+                current, _, _ = update_readme(refreshed, {("example", "tool"): METADATA}, today=TODAY)
+                self.assertEqual(parse_markdown_row(current.splitlines()[-1])[2], "<sub>2026-10-10</sub>")
+
+    def test_compact_release_fetch_failure_preserves_link_with_html_break_variants(self):
+        release = "[v1.0](https://github.com/example/tool/releases/tag/v1.0)"
+        partial = {("example", "tool"): replace(METADATA, release_fetch_failed=True)}
+        for line_break in ("<br>", "<br/>", "<br />", "<BR />"):
+            with self.subTest(line_break=line_break):
+                original = "\n".join((
+                    render_markdown_row(EN_LOCALE.compact_headers),
+                    "| :--- | :--- | :--- | :---: |",
+                    render_markdown_row([
+                        "[Tool](https://github.com/example/tool)",
+                        "Analyze",
+                        f"<sub>2026-09-01</sub>{line_break}{release}",
+                        "10",
+                    ]),
+                ))
+                refreshed, _, _ = update_readme(original, partial, today=TODAY)
+                cells = parse_markdown_row(refreshed.splitlines()[-1])
+                self.assertEqual(cells[2], f"<sub>2026-10-10</sub><br>{release}")
+
+    def test_compact_table_tracks_only_the_repo_in_the_project_cell(self):
+        original = "\n".join((
+            render_markdown_row(EN_LOCALE.compact_headers),
+            "| --- | --- | --- | :---: |",
+            "| **[Tool](https://github.com/example/tool)**<br>MCP | Uses [another tool](https://github.com/other/tool) | | |",
+            "| [Vendor](https://example.com) | See [example](https://github.com/other/tool) | | |",
+        ))
+        self.assertEqual(repositories_in_managed_tables(original), [("example", "tool")])
+        moved = replace(METADATA, status=RepositoryStatus.MOVED, new_full_name="new/tool")
+        updated, _, count = update_readme(original, {("example", "tool"): moved}, today=TODAY)
+        self.assertEqual(count, 1)
+        self.assertEqual(repositories_in_managed_tables(updated), [("new", "tool")])
+        first, second = updated.splitlines()[2:]
+        self.assertEqual(parse_markdown_row(first)[:3], [
+            "**[Tool](https://github.com/new/tool)**<br>MCP",
+            "Uses [another tool](https://github.com/other/tool)",
+            "<sub>2026-10-10</sub>",
+        ])
+        self.assertEqual(second, original.splitlines()[-1])
+
+    def test_compact_table_shows_localized_lifecycle_status(self):
+        for locale in (ZH_LOCALE, EN_LOCALE):
+            for status, expected, count in (
+                (RepositoryStatus.ARCHIVED, f"🗄️ {locale.deprecated}", 42),
+                (RepositoryStatus.REMOVED, f"🔒 {locale.unavailable}", None),
+            ):
+                with self.subTest(locale=locale.compact_headers[0], status=status):
+                    original = "\n".join((
+                        render_markdown_row(locale.compact_headers),
+                        "| --- | --- | --- | :---: |",
+                        "| [Tool](https://github.com/example/tool) | Analyze | 2026-09-01<br>old release | 10 |",
+                    ))
+                    metadata = replace(METADATA, status=status, stargazers_count=count)
+                    updated, _, _ = update_readme(original, {("example", "tool"): metadata}, today=TODAY)
+                    cells = parse_markdown_row(updated.splitlines()[-1])
+                    self.assertEqual(cells[1:3], ["Analyze", expected])
+                    if count is None:
+                        self.assertEqual(cells[3], "—")
+                    else:
+                        self.assertTrue(cells[3].startswith("![42 stars]("))
+
     def test_actual_bilingual_readmes_full_main_twice(self):
         sources = {name: (ROOT / name).read_text(encoding="utf-8") for name in ("README.md", "README_EN.md")}
         repositories = set().union(*(set(repositories_in_managed_tables(text)) for text in sources.values()))
@@ -102,5 +190,5 @@ class MarkdownRowRegressionTests(unittest.TestCase):
                     if old != new:
                         old_cells, new_cells = parse_markdown_row(old), parse_markdown_row(new)
                         self.assertIsNotNone(old_cells)
-                        self.assertEqual(old_cells[:4], new_cells[:4])
-                        self.assertEqual(len(new_cells), 8)
+                        self.assertEqual(old_cells[:2], new_cells[:2])
+                        self.assertEqual(len(new_cells), 4)
