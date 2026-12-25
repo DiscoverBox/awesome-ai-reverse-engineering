@@ -65,7 +65,6 @@ Awesome AI Reverse Engineering 收集 AI 辅助逆向工具，覆盖 JavaScript 
 | 隔离浏览器会话和代理配置 | [Camoufox MCP Server](https://github.com/whit3rabbit/camoufox-mcp) |
 | 在 Firefox 系浏览器中检查 JS 断点与调用栈 | [camoufox-reverse-mcp](https://github.com/WhiteNightShadow/camoufox-reverse-mcp) |
 | 引擎级 JS、JSVMP、WASM 追踪 | [Firefox-Reverse](https://github.com/WhiteNightShadow/firefox-reverse) |
-| 关联微信小程序包、源码和流量 | [wx-mp-mcp](https://github.com/WhiteNightShadow/wx-mp-mcp) |
 
 ### IDA 与 Ghidra
 
@@ -107,7 +106,6 @@ Awesome AI Reverse Engineering 收集 AI 辅助逆向工具，覆盖 JavaScript 
 | Apktool 解包、Smali 分析与重建 | [官方 Apktool CLI](https://github.com/iBotPeaches/Apktool) + 编码 Agent（非 MCP） |
 | Android 原生 SO（.so）逆向 | [SOMCP](https://github.com/bilieebiliee1-design/SOMCP) |
 | Android 多设备全栈动态分析 | [FIRERPA](https://github.com/firerpa/lamda) |
-| Android Frida 动态插桩 | [frida-analykit](https://github.com/ZSA233/frida-analykit)（v2.1.4；`frida>=16.5.9,<18`，须验证目标设备） |
 
 ### 流量与协议
 
@@ -126,9 +124,9 @@ Awesome AI Reverse Engineering 收集 AI 辅助逆向工具，覆盖 JavaScript 
 | [Binary Ninja 内置 MCP](https://binary.ninja/2026/09/03/binary-ninja-6.0-krypton.html) | 6.0 起提供 GUI MCP，包含 Free 版；无头 MCP 使用 stdio | 无头版本随 macOS/Linux Commercial、Ultimate 提供；原生 Windows 安装包尚不包含无头二进制，可使用 GUI 接口或 Linux/WSL |
 | [WinDbg 官方 MCP](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/set-up-windbg-mcp) | WinDbg 1.2610.1001.0+；连接活动调试会话，支持转储、实时目标和 TTD | 正式支持 VS Code Copilot、Copilot CLI；其他客户端的兼容性和 MCP sampling 保护需另行核对。[Diagnostician](https://github.com/microsoft/win-dev-skills/tree/main/plugins/windbg)提供调查流程；与观察区第三方 WinDbg MCP 为不同实现 |
 | [JEB 内置 MCP Server](https://pnfsoftware.com/jeb/manual/mcp/) | GUI；5.41 起支持 `-c --mcp` 无头模式；5.47 增加 APK 分析，5.48 增加 DEX 字节码写入和异步脚本 | 需相应 JEB 许可证；比较第三方插件时应核对独有能力。[版本记录](https://pnfsoftware.com/jeb/changelog) |
-| [PortSwigger Burp MCP 扩展](https://github.com/PortSwigger/mcp-server) | 将 Burp Suite 会话接入 MCP 客户端，支持 Streamable HTTP 和 SSE | 需在 Burp Suite 中单独安装此扩展。内置功能请查对应版本的产品文档 |
-| [HTTP Toolkit MCP](https://github.com/httptoolkit/httptoolkit-server) | 通过 `httptoolkit-server mcp` 向 AI 客户端提供流量分析工具 | 需配合 HTTP Toolkit 桌面应用使用，详见 [MCP 命令实现](https://github.com/httptoolkit/httptoolkit-server/blob/main/src/commands/mcp.ts) |
-| [Reqable MCP Server](https://github.com/reqable/reqable-mcp-server) | 通过 stdio 接入 Reqable，测试请求、查询实时流量与历史会话 | 需安装 Reqable。GitHub 未识别标准许可证，复用源码前请核实授权 |
+| [PortSwigger Burp MCP 扩展](https://github.com/PortSwigger/mcp-server) | 将 Burp Suite 会话接入 MCP 客户端，支持 Streamable HTTP 和 SSE；Burp Suite Professional 2026.12.1+ 已提供[内置 Burp MCP](https://portswigger.net/burp/documentation/desktop/tools/burp-mcp) | 扩展需单独安装；内置 Burp MCP 仅限 Professional 版并需登录 PortSwigger 账号开启 AI 功能，仅监听本机 |
+| [HTTP Toolkit MCP](https://github.com/httptoolkit/httptoolkit-server) | 通过 `httptoolkit-server mcp` 向 AI 客户端提供流量分析工具（[官方 MCP 指南](https://httptoolkit.com/docs/guides/mcp/)） | 需配合桌面应用使用；免费版限制每会话读取次数并截断响应体，激活拦截器与修改规则需 Pro 版。详见 [MCP 命令实现](https://github.com/httptoolkit/httptoolkit-server/blob/main/src/commands/mcp.ts) |
+| [Reqable MCP Server](https://github.com/reqable/reqable-mcp-server) | 需 Reqable v3.2.0+，通过 stdio 接入以测试请求、查询实时流量与历史会话 | 免费版仅支持 MCP 读操作，写操作需高级会员；GitHub 未识别标准许可证，复用源码前请核实授权 |
 
 ## JavaScript 与 Web 逆向
 
@@ -157,12 +155,6 @@ Awesome AI Reverse Engineering 收集 AI 辅助逆向工具，覆盖 JavaScript 
 | 项目 | 用途 | 更新 | Stars |
 | :--- | :--- | :--- | :---: |
 | **[Firefox-Reverse](https://github.com/WhiteNightShadow/firefox-reverse)**<br><sub>定制浏览器 / Agent</sub> | 在 Firefox 引擎层追踪 JS、JSVMP 和 WASM 执行 | <sub>2026-11-24</sub><br>[v0.27.2](https://github.com/WhiteNightShadow/firefox-reverse/releases/tag/v0.27.2) | ![1,104 stars](https://img.shields.io/badge/%E2%98%85-1%2C104-f3c969?labelColor=30363d) |
-
-### 微信小程序分析
-
-| 项目 | 用途 | 更新 | Stars |
-| :--- | :--- | :--- | :---: |
-| **[wx-mp-mcp](https://github.com/WhiteNightShadow/wx-mp-mcp)**<br><sub>微信小程序 / MCP</sub> | 在 macOS 或 Windows 上关联小程序包、源码与网络记录（抓包另需 mitmproxy） | <sub>2026-11-12</sub> | ![356 stars](https://img.shields.io/badge/%E2%98%85-356-f3c969?labelColor=30363d) |
 
 ## IDA Pro 生态
 
@@ -268,7 +260,6 @@ Awesome AI Reverse Engineering 收集 AI 辅助逆向工具，覆盖 JavaScript 
 | 项目 | 用途 | 更新 | Stars |
 | :--- | :--- | :--- | :---: |
 | **[FIRERPA](https://github.com/firerpa/lamda)**<br><sub>Android 平台 / MCP / Agent</sub> | 远程管理多台 Android 设备，结合 UI 自动化、流量观测和 Frida | <sub>2026-12-06</sub><br>[v10.15](https://github.com/firerpa/lamda/releases/tag/v10.15) | ![8,841 stars](https://img.shields.io/badge/%E2%98%85-8%2C841-f3c969?labelColor=30363d) |
-| **[frida-analykit](https://github.com/ZSA233/frida-analykit)**<br><sub>Frida 工具包 / MCP</sub> | 在 Android 上用 Frida 做运行时分析和 Hook，集中管理 Frida 版本 | <sub>2026-05-16</sub><br>[v2.1.4](https://github.com/ZSA233/frida-analykit/releases/tag/v2.1.4) | ![159 stars](https://img.shields.io/badge/%E2%98%85-159-f3c969?labelColor=30363d) |
 | **[iOS MCP](https://github.com/witchan/ios-mcp)**<br><sub>MCP</sub> | 管理越狱 iOS 设备上的应用、文件、日志和输入 | <sub>2026-09-27</sub><br>[v1.2.8](https://github.com/witchan/ios-mcp/releases/tag/v1.2.8) | ![728 stars](https://img.shields.io/badge/%E2%98%85-728-f3c969?labelColor=30363d) |
 
 ## 浏览器自动化、流量与协议分析
@@ -355,10 +346,11 @@ Awesome AI Reverse Engineering 收集 AI 辅助逆向工具，覆盖 JavaScript 
 | :--- | :--- | :--- | :---: |
 | **[ReArk](https://github.com/lkimuk/ReArk)**<br><sub>桌面工作站 / Agent</sub> | 在桌面检查 HarmonyOS、Android 和 iOS 软件包及设备 | <sub>2026-12-08</sub><br>[v1.3.0](https://github.com/lkimuk/ReArk/releases/tag/v1.3.0) | ![1,084 stars](https://img.shields.io/badge/%E2%98%85-1%2C084-f3c969?labelColor=30363d) |
 | **[DexDec](https://github.com/asLody/dexdec)**<br><sub>反编译器 / MCP / 桌面工作站</sub> | 按需反编译 APK/DEX 为 Java 或 Kotlin，并向 AI 共享界面上下文 | <sub>2026-08-25</sub><br>[v1.0.2](https://github.com/asLody/dexdec/releases/tag/v1.0.2) | ![145 stars](https://img.shields.io/badge/%E2%98%85-145-f3c969?labelColor=30363d) |
-| **[apktool-mcp-server](https://github.com/zinja-coder/apktool-mcp-server)**<br><sub>Apktool / MCP</sub> | 通过 MCP 解包和重建 APK，检查清单、资源和 Smali | <sub>2026-07-02</sub><br>[V3.0.2](https://github.com/zinja-coder/apktool-mcp-server/releases/tag/V3.0.2) | ![724 stars](https://img.shields.io/badge/%E2%98%85-724-f3c969?labelColor=30363d) |
+| **[apktool-mcp-server](https://github.com/zinja-coder/apktool-mcp-server)**<br><sub>Apktool / MCP</sub> | 通过 MCP 解包和重建 APK，检查清单、资源和 Smali（关注未关闭的[路径遍历安全议题 #17](https://github.com/zinja-coder/apktool-mcp-server/issues/17)） | <sub>2026-07-02</sub><br>[V3.0.2](https://github.com/zinja-coder/apktool-mcp-server/releases/tag/V3.0.2) | ![724 stars](https://img.shields.io/badge/%E2%98%85-724-f3c969?labelColor=30363d) |
 | **[VortexDBG](https://github.com/carlosadrianosj/VortexDBG)**<br><sub>Android 模拟器 / MCP</sub> | 脱离设备联合模拟 Android 原生库与 DEX/Java，查看 JNI 调用 | <sub>2026-07-16</sub> | ![14 stars](https://img.shields.io/badge/%E2%98%85-14-f3c969?labelColor=30363d) |
 | **[droidsaw](https://github.com/droidsaw/droidsaw)**<br><sub>Android 反编译器 / MCP</sub> | 跨 DEX、Hermes 和 React Native 的 JS/Java 桥检查代码 | <sub>2026-06-11</sub> | ![42 stars](https://img.shields.io/badge/%E2%98%85-42-f3c969?labelColor=30363d) |
-| **[Cerberus RE](https://github.com/OwenPawl/cerberus-re-skill)**<br><sub>Skill / CLI / MCP</sub> | 关联 Apple 二进制的静态与运行时证据（动态分析需 macOS） | <sub>2026-08-30</sub> | ![225 stars](https://img.shields.io/badge/%E2%98%85-225-f3c969?labelColor=30363d) |
+| **[frida-analykit](https://github.com/ZSA233/frida-analykit)**<br><sub>Frida 工具包 / MCP</sub> | 在 Android 上用 Frida 做运行时分析和 Hook，集中管理 Frida 版本（v2.1.4 限 `frida>=16.5.9,<18`） | <sub>2026-05-16</sub><br>[v2.1.4](https://github.com/ZSA233/frida-analykit/releases/tag/v2.1.4) | ![159 stars](https://img.shields.io/badge/%E2%98%85-159-f3c969?labelColor=30363d) |
+| **[Cerberus RE](https://github.com/OwenPawling/cerberus-re-skill)**<br><sub>Skill / CLI / MCP</sub> | 关联 Apple 二进制的静态与运行时证据（动态分析需 macOS） | <sub>2026-08-30</sub> | ![225 stars](https://img.shields.io/badge/%E2%98%85-225-f3c969?labelColor=30363d) |
 | **[Vesper](https://github.com/Wtrwx/vesper)**<br><sub>iOS / MCP / Skill</sub> | 结合 iOS 应用的静态分析和运行时观测，按任务接入 SSH、Frida 或 IDA | <sub>2026-10-25</sub> | ![96 stars](https://img.shields.io/badge/%E2%98%85-96-f3c969?labelColor=30363d) |
 
 ### 流量与设备协议
