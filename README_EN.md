@@ -65,7 +65,6 @@ The list includes MCP servers, skills, plugins for IDA Pro, Ghidra, Binary Ninja
 | Isolate browser sessions and proxy settings | [Camoufox MCP Server](https://github.com/whit3rabbit/camoufox-mcp) |
 | Inspect JavaScript breakpoints and call stacks in Firefox-based browsers | [camoufox-reverse-mcp](https://github.com/WhiteNightShadow/camoufox-reverse-mcp) |
 | Trace JS, JSVMP, and WASM at the engine level | [Firefox-Reverse](https://github.com/WhiteNightShadow/firefox-reverse) |
-| Correlate WeChat Mini Program packages, source code, and traffic | [wx-mp-mcp](https://github.com/WhiteNightShadow/wx-mp-mcp) |
 
 ### IDA and Ghidra
 
@@ -107,7 +106,6 @@ The list includes MCP servers, skills, plugins for IDA Pro, Ghidra, Binary Ninja
 | Decode, inspect Smali, and rebuild APKs with Apktool | [Official Apktool CLI](https://github.com/iBotPeaches/Apktool) + coding agent (not MCP) |
 | Reverse Android native SO (.so) libraries | [SOMCP](https://github.com/bilieebiliee1-design/SOMCP) |
 | Run full-stack multi-device Android analysis | [FIRERPA](https://github.com/firerpa/lamda) |
-| Perform dynamic Android instrumentation with Frida | [frida-analykit](https://github.com/ZSA233/frida-analykit) (v2.1.4; `frida>=16.5.9,<18`; validate the target device) |
 
 ### Traffic and Protocols
 
@@ -126,9 +124,9 @@ The list includes MCP servers, skills, plugins for IDA Pro, Ghidra, Binary Ninja
 | [Binary Ninja built-in MCP](https://binary.ninja/2026/09/03/binary-ninja-6.0-krypton.html) | GUI MCP since 6.0, including Free; headless MCP uses stdio | The headless binary ships with Commercial and Ultimate on macOS/Linux. Native Windows packages do not yet include it; use the GUI interface or Linux/WSL |
 | [Official WinDbg MCP](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/set-up-windbg-mcp) | WinDbg 1.2610.1001.0+; connects to an active debugger session for dumps, live targets, and TTD | Officially supports VS Code Copilot and Copilot CLI. Check other clients' compatibility and MCP sampling protections separately. [Diagnostician](https://github.com/microsoft/win-dev-skills/tree/main/plugins/windbg) provides an investigation workflow; this is a separate implementation from the third-party WinDbg MCP on the watchlist |
 | [JEB built-in MCP server](https://pnfsoftware.com/jeb/manual/mcp/) | GUI; headless `-c --mcp` since 5.41; APK analysis added in 5.47, DEX bytecode insertion and asynchronous scripts in 5.48 | Requires the respective JEB license. Compare third-party plugins for distinct capabilities. [Version history](https://pnfsoftware.com/jeb/changelog) |
-| [PortSwigger Burp MCP extension](https://github.com/PortSwigger/mcp-server) | Connect a Burp Suite session to an MCP client over Streamable HTTP or SSE | This repository documents a separately installed extension. Check the documentation for your Burp Suite version for built-in options |
-| [HTTP Toolkit MCP](https://github.com/httptoolkit/httptoolkit-server) | Expose traffic analysis tools to AI clients with `httptoolkit-server mcp` | Requires the HTTP Toolkit desktop app. See the [MCP command source](https://github.com/httptoolkit/httptoolkit-server/blob/main/src/commands/mcp.ts) |
-| [Reqable MCP Server](https://github.com/reqable/reqable-mcp-server) | Use Reqable over stdio to test requests and inspect live or saved traffic | Requires Reqable. GitHub lists no standard license. Check the terms before reusing the source |
+| [PortSwigger Burp MCP extension](https://github.com/PortSwigger/mcp-server) | Connect a Burp Suite session to an MCP client over Streamable HTTP or SSE; Burp Suite Professional 2026.12.1+ also includes [built-in Burp MCP](https://portswigger.net/burp/documentation/desktop/tools/burp-mcp) | The extension is installed separately; built-in Burp MCP is Professional-only, requires signing in to a PortSwigger account with AI features enabled, and listens on localhost only |
+| [HTTP Toolkit MCP](https://github.com/httptoolkit/httptoolkit-server) | Expose traffic analysis tools to AI clients with `httptoolkit-server mcp` ([official MCP guide](https://httptoolkit.com/docs/guides/mcp/)) | Requires the desktop app; the free tier limits per-session read calls and truncates bodies, while activating interceptors and editing rules require Pro. See the [MCP command source](https://github.com/httptoolkit/httptoolkit-server/blob/main/src/commands/mcp.ts) |
+| [Reqable MCP Server](https://github.com/reqable/reqable-mcp-server) | Requires Reqable v3.2.0+; connects over stdio to test requests and inspect live or saved traffic | Free accounts are read-only for MCP while write operations require Premium; GitHub lists no standard license, so check terms before reusing the source |
 
 ## JavaScript and Web Reverse Engineering
 
@@ -157,12 +155,6 @@ The list includes MCP servers, skills, plugins for IDA Pro, Ghidra, Binary Ninja
 | Project | Best For | Updates | Stars |
 | :--- | :--- | :--- | :---: |
 | **[Firefox-Reverse](https://github.com/WhiteNightShadow/firefox-reverse)**<br><sub>Custom Browser / Agent</sub> | Trace JS, JSVMP, and WASM execution inside the Firefox engine | <sub>2026-11-24</sub><br>[v0.27.2](https://github.com/WhiteNightShadow/firefox-reverse/releases/tag/v0.27.2) | ![1,104 stars](https://img.shields.io/badge/%E2%98%85-1%2C104-f3c969?labelColor=30363d) |
-
-### WeChat Mini Program Analysis
-
-| Project | Best For | Updates | Stars |
-| :--- | :--- | :--- | :---: |
-| **[wx-mp-mcp](https://github.com/WhiteNightShadow/wx-mp-mcp)**<br><sub>WeChat Mini Programs / MCP</sub> | Correlate WeChat Mini Program packages and source code with traffic on macOS or Windows (capture requires mitmproxy) | <sub>2026-11-12</sub> | ![356 stars](https://img.shields.io/badge/%E2%98%85-356-f3c969?labelColor=30363d) |
 
 ## IDA Pro Ecosystem
 
@@ -268,7 +260,6 @@ The list includes MCP servers, skills, plugins for IDA Pro, Ghidra, Binary Ninja
 | Project | Best For | Updates | Stars |
 | :--- | :--- | :--- | :---: |
 | **[FIRERPA](https://github.com/firerpa/lamda)**<br><sub>Android Platform / MCP / Agent</sub> | Manage Android devices remotely with UI automation, traffic inspection, and Frida | <sub>2026-12-06</sub><br>[v10.15](https://github.com/firerpa/lamda/releases/tag/v10.15) | ![8,841 stars](https://img.shields.io/badge/%E2%98%85-8%2C841-f3c969?labelColor=30363d) |
-| **[frida-analykit](https://github.com/ZSA233/frida-analykit)**<br><sub>Frida Toolkit / MCP</sub> | Hook and inspect Android apps at runtime with Frida version management | <sub>2026-05-16</sub><br>[v2.1.4](https://github.com/ZSA233/frida-analykit/releases/tag/v2.1.4) | ![159 stars](https://img.shields.io/badge/%E2%98%85-159-f3c969?labelColor=30363d) |
 | **[iOS MCP](https://github.com/witchan/ios-mcp)**<br><sub>MCP</sub> | Manage apps, files, logs, and input on jailbroken iOS devices | <sub>2026-09-27</sub><br>[v1.2.8](https://github.com/witchan/ios-mcp/releases/tag/v1.2.8) | ![728 stars](https://img.shields.io/badge/%E2%98%85-728-f3c969?labelColor=30363d) |
 
 ## Browser Automation, Traffic, and Protocol Analysis
@@ -355,10 +346,11 @@ The list includes MCP servers, skills, plugins for IDA Pro, Ghidra, Binary Ninja
 | :--- | :--- | :--- | :---: |
 | **[ReArk](https://github.com/lkimuk/ReArk)**<br><sub>Desktop Workstation / Agent</sub> | Inspect HarmonyOS, Android, and iOS packages and devices from one workbench | <sub>2026-12-08</sub><br>[v1.3.0](https://github.com/lkimuk/ReArk/releases/tag/v1.3.0) | ![1,084 stars](https://img.shields.io/badge/%E2%98%85-1%2C084-f3c969?labelColor=30363d) |
 | **[DexDec](https://github.com/asLody/dexdec)**<br><sub>Decompiler / MCP / Desktop Workstation</sub> | Decompile APK/DEX to Java or Kotlin on demand and share GUI context with AI | <sub>2026-08-25</sub><br>[v1.0.2](https://github.com/asLody/dexdec/releases/tag/v1.0.2) | ![145 stars](https://img.shields.io/badge/%E2%98%85-145-f3c969?labelColor=30363d) |
-| **[apktool-mcp-server](https://github.com/zinja-coder/apktool-mcp-server)**<br><sub>Apktool / MCP</sub> | Decode and rebuild APKs with MCP access to manifests, resources, and Smali | <sub>2026-07-02</sub><br>[V3.0.2](https://github.com/zinja-coder/apktool-mcp-server/releases/tag/V3.0.2) | ![724 stars](https://img.shields.io/badge/%E2%98%85-724-f3c969?labelColor=30363d) |
+| **[apktool-mcp-server](https://github.com/zinja-coder/apktool-mcp-server)**<br><sub>Apktool / MCP</sub> | Decode and rebuild APKs with MCP access to manifests, resources, and Smali (note open [path traversal security issue #17](https://github.com/zinja-coder/apktool-mcp-server/issues/17)) | <sub>2026-07-02</sub><br>[V3.0.2](https://github.com/zinja-coder/apktool-mcp-server/releases/tag/V3.0.2) | ![724 stars](https://img.shields.io/badge/%E2%98%85-724-f3c969?labelColor=30363d) |
 | **[VortexDBG](https://github.com/carlosadrianosj/VortexDBG)**<br><sub>Android Emulator / MCP</sub> | Emulate Android native libraries and DEX/Java together off-device and inspect JNI calls | <sub>2026-07-16</sub> | ![14 stars](https://img.shields.io/badge/%E2%98%85-14-f3c969?labelColor=30363d) |
 | **[droidsaw](https://github.com/droidsaw/droidsaw)**<br><sub>Android Decompiler / MCP</sub> | Inspect DEX, Hermes, and code paths across the React Native JS/Java bridge | <sub>2026-06-11</sub> | ![42 stars](https://img.shields.io/badge/%E2%98%85-42-f3c969?labelColor=30363d) |
-| **[Cerberus RE](https://github.com/OwenPawl/cerberus-re-skill)**<br><sub>Skill / CLI / MCP</sub> | Correlate static and runtime evidence for Apple binaries (runtime analysis requires macOS) | <sub>2026-08-30</sub> | ![225 stars](https://img.shields.io/badge/%E2%98%85-225-f3c969?labelColor=30363d) |
+| **[frida-analykit](https://github.com/ZSA233/frida-analykit)**<br><sub>Frida Toolkit / MCP</sub> | Hook and inspect Android apps at runtime with Frida version management (v2.1.4 pins `frida>=16.5.9,<18`) | <sub>2026-05-16</sub><br>[v2.1.4](https://github.com/ZSA233/frida-analykit/releases/tag/v2.1.4) | ![159 stars](https://img.shields.io/badge/%E2%98%85-159-f3c969?labelColor=30363d) |
+| **[Cerberus RE](https://github.com/OwenPawling/cerberus-re-skill)**<br><sub>Skill / CLI / MCP</sub> | Correlate static and runtime evidence for Apple binaries (runtime analysis requires macOS) | <sub>2026-08-30</sub> | ![225 stars](https://img.shields.io/badge/%E2%98%85-225-f3c969?labelColor=30363d) |
 | **[Vesper](https://github.com/Wtrwx/vesper)**<br><sub>iOS / MCP / Skill</sub> | Correlate static and runtime evidence for iOS apps using SSH, Frida, or IDA as needed | <sub>2026-10-25</sub> | ![96 stars](https://img.shields.io/badge/%E2%98%85-96-f3c969?labelColor=30363d) |
 
 ### Traffic and Device Protocols
