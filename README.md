@@ -146,6 +146,7 @@ Awesome AI Reverse Engineering 收集 AI 辅助逆向工具，覆盖 JavaScript 
 
 | 项目 | 用途 | 更新 | Stars |
 | :--- | :--- | :--- | :---: |
+| **[Stormbreaker](https://github.com/x64vbhv/stormbreaker)**<br><sub>Skill</sub> | Anti-obfuscation agent skill that recovers real logic by execution, coverage and differential proof instead of trusting decoy code. Authorized artifacts only. Works with Claude Code, Codex, Cursor, OpenCode, and other agents that read the SKILL.md format. Install: `npx skills add x64vbhv/stormbreaker`. MIT. | <sub>2026-12-28</sub> | 6 stars | | 
 | **[hello_js_reverse_skill](https://github.com/WhiteNightShadow/hello_js_reverse_skill)**<br><sub>Skill</sub> | 串联网络捕获、源码定位和 JS 算法还原 | <sub>2026-12-18</sub><br>[v3.20.0](https://github.com/WhiteNightShadow/hello_js_reverse_skill/releases/tag/v3.20.0) | ![1,481 stars](https://img.shields.io/badge/%E2%98%85-1%2C481-f3c969?labelColor=30363d) |
 | **[js-reverse-automation--skill](https://github.com/Fausto-404/js-reverse-automation--skill)**<br><sub>Skill</sub> | 把浏览器里的加解密函数封装成可调用接口 | <sub>2026-10-10</sub><br>[v2.2](https://github.com/Fausto-404/js-reverse-automation--skill/releases/tag/v2.2) | ![626 stars](https://img.shields.io/badge/%E2%98%85-626-f3c969?labelColor=30363d) |
 | **[spider-king-skill](https://github.com/aoyunyang/spider-king-skill)**<br><sub>Web 协议 Skill</sub> | 根据 HAR 和脚本梳理请求间的依赖关系，用已记录的样本核对本地复现结果 | <sub>2026-12-08</sub><br>[v8.0.0](https://github.com/aoyunyang/spider-king-skill/releases/tag/v8.0.0) | ![541 stars](https://img.shields.io/badge/%E2%98%85-541-f3c969?labelColor=30363d) |
